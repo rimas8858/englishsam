@@ -6,7 +6,7 @@
 <title>EnglishSam — прототип</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Lora:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   /* Palette: deep teal · coral · sand · sun */
   :root{
@@ -322,6 +322,140 @@ body.dark .auth,body.dark .tut{background:radial-gradient(120% 60% at 50% 0%,#16
 body.dark .toast{background:#EAF2F1;color:#0F1E20}
 body.dark .xpfly{text-shadow:none}
 body.noleo .leo-opt{display:none!important}
+
+/* ================= THEMES ================= */
+.fx{position:absolute;inset:0;pointer-events:none;z-index:6;display:none;overflow:hidden}
+.theme-frost .fx,.theme-library .fx,.theme-factory .fx{display:block}
+.viewport{transition:background .4s}
+.tchoose{margin-top:12px}
+
+/* ---- ❄️ FROSTY: snow ---- */
+body.theme-frost{--page:#CFE3F1;--bg:#E7F2FA;--card:rgba(255,255,255,.86);--ink:#123047;--muted:#6C8AA2;--line:#D3E4F0;
+  --brand:#2F80B8;--brand-d:#1E5F8C;--coral:#3FB6E8;--sun:#CDEBFF;--soft:#DCEEFA;--ok:#2B9C8B;--okbg:#DDF3EF;--bad:#D9546E;--badbg:#FBE4EA;
+  --head:"Nunito",sans-serif;--body:"Nunito",sans-serif}
+.theme-frost .phone{box-shadow:0 30px 60px -20px rgba(18,48,71,.45),0 0 0 10px #BFD9EA,0 0 0 12px #fff}
+.theme-frost .viewport{background:linear-gradient(180deg,#EAF5FC 0%,#DCEEFA 100%)}
+.theme-frost .tgbar,.theme-frost .status{background:linear-gradient(180deg,#fff,#EEF7FC)}
+.theme-frost h1.title,.theme-frost .h,.theme-frost .hero h2,.theme-frost .q,.theme-frost .tut h2,.theme-frost .res h2{font-weight:900;letter-spacing:-.3px}
+.theme-frost .card,.theme-frost .tile,.theme-frost .limit,.theme-frost .set,.theme-frost .unit,.theme-frost .mood,.theme-frost .opt,.theme-frost .search,.theme-frost .stat3 .s,.theme-frost .xpcard{
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid #fff;box-shadow:0 10px 24px -16px rgba(47,128,184,.55)}
+.theme-frost .card,.theme-frost .tile,.theme-frost .limit,.theme-frost .set,.theme-frost .unit{position:relative}
+.theme-frost .card:before,.theme-frost .limit:before,.theme-frost .set:before{content:"";position:absolute;left:14px;right:14px;top:-5px;height:10px;border-radius:10px 10px 6px 6px;
+  background:radial-gradient(circle at 10% 100%,#fff 6px,transparent 7px),radial-gradient(circle at 35% 100%,#fff 8px,transparent 9px),radial-gradient(circle at 62% 100%,#fff 6px,transparent 7px),radial-gradient(circle at 88% 100%,#fff 7px,transparent 8px);pointer-events:none}
+.theme-frost .hero:before{background:linear-gradient(180deg,rgba(63,182,232,.25),rgba(18,48,71,.85))}
+.theme-frost .hero img,.theme-frost .cover img,.theme-frost .tile img,.theme-frost .qimg img,.theme-frost .unit img,.theme-frost .vw img{filter:saturate(.35) brightness(1.12) hue-rotate(-10deg)}
+.theme-frost .btn{background:linear-gradient(135deg,#2F80B8,#3FB6E8);box-shadow:0 8px 18px -10px #2F80B8}
+.theme-frost .btn.coral{background:linear-gradient(135deg,#1E5F8C,#2F80B8)}
+.theme-frost .btn.ghost{background:rgba(255,255,255,.8);color:var(--ink);box-shadow:none}
+.theme-frost .bar i{background:linear-gradient(90deg,#2F80B8,#7FD3F7)}
+.theme-frost .hero .pill{background:#fff;color:#1E5F8C}
+.theme-frost .badge{background:linear-gradient(135deg,#BFE6FF,#E8F6FF)}
+.theme-frost #lvlPill{background:#DCEEFA!important;color:#2F80B8!important}
+.theme-frost .lv.done i{background:#A9D3EE} .theme-frost .lv.cur i{background:linear-gradient(180deg,#2F80B8,#7FD3F7)} .theme-frost .lv.cur{color:#2F80B8}
+.theme-frost .tabbar{background:rgba(255,255,255,.9);border-top:1.5px solid #fff}
+.theme-frost .limit .ring{background:conic-gradient(#3FB6E8 0 70%,#D3E4F0 70%)!important}
+.theme-frost .auth,.theme-frost .tut{background:radial-gradient(120% 60% at 50% 0%,#fff 0%,#E7F2FA 70%)}
+.theme-frost .fx{background-image:
+  radial-gradient(3px 3px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 90px 80px,#fff 50%,transparent 51%),
+  radial-gradient(4px 4px at 150px 20px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 150px,#fff 50%,transparent 51%),
+  radial-gradient(3px 3px at 170px 120px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 120px 180px,#fff 50%,transparent 51%);
+  background-size:200px 200px;animation:snow 14s linear infinite;filter:drop-shadow(0 0 2px rgba(47,128,184,.5));opacity:.95}
+.theme-frost .fx:after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 40px 60px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 130px 140px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 80px 10px,#fff 50%,transparent 51%);background-size:160px 160px;animation:snow 9s linear infinite}
+@keyframes snow{from{background-position:0 0}to{background-position:40px 400px}}
+
+/* ---- 📚 PROFESSOR HOOT: library ---- */
+body.theme-library{--page:#2B1E15;--bg:#F1E6CC;--card:#FBF4E2;--ink:#2E2117;--muted:#87715A;--line:#E2D1AC;
+  --brand:#2F5D50;--brand-d:#1F3F36;--coral:#9C3D2E;--sun:#C9A24A;--soft:#E4EBDD;--ok:#3F7D4E;--okbg:#E2EDD9;--bad:#A3392D;--badbg:#F4E0D8;
+  --head:"Playfair Display",serif;--body:"Lora",serif}
+.theme-library .ptitle p{color:#C9B48F} .theme-library h1.title{color:#F1E6CC}
+.theme-library .phone{box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 10px #4A3324,0 0 0 13px #C9A24A}
+.theme-library .viewport{background:
+  radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(120,80,40,.18) 100%),
+  repeating-linear-gradient(0deg,rgba(135,113,90,.06) 0 1px,transparent 1px 26px),#F1E6CC}
+.theme-library .status{background:#3A2819;color:#F1E6CC}
+.theme-library .tgbar{background:linear-gradient(180deg,#4A3324,#3A2819);color:#E9C97A;border-bottom:3px solid #C9A24A}
+.theme-library .tgbar b{color:#F7EBD0;font-weight:700;font-size:17px}
+.theme-library .h,.theme-library .hero h2,.theme-library .q,.theme-library .tut h2,.theme-library .res h2,.theme-library .lvbig,.theme-library .stat3 b{font-weight:800}
+.theme-library .card,.theme-library .tile,.theme-library .limit,.theme-library .set,.theme-library .unit,.theme-library .mood,.theme-library .opt,.theme-library .search,.theme-library .stat3 .s,.theme-library .xpcard{
+  border:1px solid #D8C49A;box-shadow:inset 0 0 0 4px #FBF4E2,inset 0 0 0 5px #E8D8B4,0 3px 0 #E2D1AC}
+.theme-library .tile div,.theme-library .card{background-image:linear-gradient(180deg,rgba(255,255,255,.4),transparent)}
+.theme-library .hero{border:3px solid #C9A24A}
+.theme-library .hero:before{background:linear-gradient(180deg,rgba(58,40,25,.25),rgba(43,30,21,.92))}
+.theme-library .hero img,.theme-library .cover img,.theme-library .tile img,.theme-library .qimg img,.theme-library .unit img,.theme-library .vw img{filter:sepia(.55) saturate(.8) contrast(1.05)}
+.theme-library .btn{background:linear-gradient(180deg,#356B5C,#2F5D50);color:#F7EBD0;border:2px solid #C9A24A;font-family:var(--head);letter-spacing:.3px}
+.theme-library .btn.coral{background:linear-gradient(180deg,#A84535,#8E3426)}
+.theme-library .btn.ghost{background:#FBF4E2;color:var(--ink);border:2px solid #D8C49A}
+.theme-library .bar{background:#E2D1AC} .theme-library .bar i{background:linear-gradient(90deg,#2F5D50,#C9A24A)}
+.theme-library .hero .pill{background:#C9A24A;color:#2E2117}
+.theme-library .badge{background:linear-gradient(135deg,#E9C97A,#C9A24A)}
+.theme-library #lvlPill{background:#F4E0D8!important;color:#9C3D2E!important}
+.theme-library .lv.done i{background:#B9C9A8} .theme-library .lv.cur i{background:linear-gradient(180deg,#9C3D2E,#C9A24A)}
+.theme-library .tabbar{background:linear-gradient(180deg,#4A3324,#3A2819);border-top:3px solid #C9A24A}
+.theme-library .tab{color:#B39874} .theme-library .tab.on{color:#E9C97A} .theme-library .tab.on .ic{background:#E9C97A}
+.theme-library .chip.on{background:#2F5D50} .theme-library .limit .ring:after{background:#FBF4E2}
+.theme-library .auth,.theme-library .tut{background:radial-gradient(120% 60% at 50% 0%,#FBF4E2 0%,#F1E6CC 70%)}
+.theme-library .ex{border-left-color:#9C3D2E;background:#F6EEDB;font-style:italic}
+.theme-library .fx{background-image:radial-gradient(1.6px 1.6px at 30px 40px,rgba(201,162,74,.9) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 120px 90px,rgba(201,162,74,.8) 50%,transparent 51%),radial-gradient(2px 2px at 80px 160px,rgba(201,162,74,.7) 50%,transparent 51%),radial-gradient(1.4px 1.4px at 170px 30px,rgba(201,162,74,.8) 50%,transparent 51%);
+  background-size:200px 200px;animation:dust 30s linear infinite;opacity:.8}
+.theme-library .fx:after{content:"";position:absolute;left:-30%;top:-10%;width:90%;height:70%;background:radial-gradient(closest-side,rgba(255,220,150,.22),transparent);transform:rotate(-25deg)}
+@keyframes dust{from{background-position:0 0}to{background-position:-60px -200px}}
+
+/* ---- 🏭 SHELBY: old factory ---- */
+body.theme-factory{--page:#0B0A09;--bg:#171614;--card:#24211D;--ink:#E6DED0;--muted:#958B7C;--line:#38332C;
+  --brand:#B5651D;--brand-d:#8A4A12;--coral:#B3261E;--sun:#C9A24A;--soft:#2E2924;--ok:#8BAA5E;--okbg:#232B1A;--bad:#C0392B;--badbg:#3A1C19;
+  --head:"Oswald",sans-serif;--body:"Roboto Condensed",sans-serif}
+.theme-factory .ptitle p{color:#7d7366} .theme-factory h1.title{color:#E6DED0}
+.theme-factory .phone{box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 0 10px #2A2622,0 0 0 12px #4A4238}
+.theme-factory .viewport{background:
+  linear-gradient(rgba(15,13,11,.88),rgba(15,13,11,.94)),
+  repeating-linear-gradient(0deg,#3a2419 0 2px,transparent 2px 22px),
+  repeating-linear-gradient(90deg,#3a2419 0 2px,transparent 2px 44px),#4a2c1e}
+.theme-factory .status{background:#0F0E0C;color:#C9C0B2}
+.theme-factory .tgbar{background:linear-gradient(180deg,#2A2622,#1C1A17);color:#C9A24A;border-bottom:2px solid #000;box-shadow:0 2px 0 #3A342C}
+.theme-factory .tgbar b{color:#E6DED0;font-size:18px;letter-spacing:1px;font-weight:600;text-transform:uppercase}
+.theme-factory .h,.theme-factory .hero h2,.theme-factory .q,.theme-factory .tut h2,.theme-factory .res h2,.theme-factory .lvbig,.theme-factory .stat3 b,.theme-factory .label{font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.theme-factory .h{font-size:17px} .theme-factory .hero h2{font-size:28px} .theme-factory .q{font-size:21px;line-height:1.25;text-transform:none} .theme-factory .tut h2{font-size:26px} .theme-factory .res h2{font-size:26px}
+.theme-factory h1.title{font-family:"Oswald";text-transform:uppercase;letter-spacing:1px}
+.theme-factory .stat3 b{font-size:28px}
+.theme-factory .card,.theme-factory .tile,.theme-factory .limit,.theme-factory .set,.theme-factory .unit,.theme-factory .mood,.theme-factory .opt,.theme-factory .search,.theme-factory .stat3 .s,.theme-factory .xpcard{
+  border:1px solid #3A342C;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 6px 14px -8px #000;
+  background-image:radial-gradient(circle at 8px 8px,#6B5D4D 2.2px,transparent 2.8px),radial-gradient(circle at calc(100% - 8px) 8px,#6B5D4D 2.2px,transparent 2.8px),
+    radial-gradient(circle at 8px calc(100% - 8px),#6B5D4D 2.2px,transparent 2.8px),radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#6B5D4D 2.2px,transparent 2.8px),linear-gradient(180deg,#2A2622,#211E1A)}
+.theme-factory .hero,.theme-factory .cover,.theme-factory .qimg,.theme-factory .tile{border-radius:8px}
+.theme-factory .hero{border:2px solid #3A342C}
+.theme-factory .hero:before{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(10,9,8,.95))}
+.theme-factory .hero img,.theme-factory .cover img,.theme-factory .tile img,.theme-factory .qimg img,.theme-factory .unit img,.theme-factory .vw img{filter:grayscale(.85) sepia(.35) contrast(1.15) brightness(.72)}
+.theme-factory .btn{background:linear-gradient(180deg,#B5651D,#8A4A12);color:#F3E6D2;border-radius:6px;font-family:var(--head);font-size:17px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.35),0 6px 14px -6px #000;border:1px solid #5a3410}
+.theme-factory .btn.coral{background:linear-gradient(180deg,#8F2A22,#651A14)}
+.theme-factory .btn.ghost{background:#24211D;color:var(--ink);border:1px solid #3A342C}
+.theme-factory .btn.tg{background:linear-gradient(180deg,#3A6F8E,#264B61)}
+.theme-factory .bar{background:#0F0E0C;border-radius:2px} .theme-factory .bar i{background:repeating-linear-gradient(45deg,#C9A24A 0 8px,#B5651D 8px 16px);border-radius:2px}
+.theme-factory .hero .pill{background:#C9A24A;color:#171614;border-radius:4px}
+.theme-factory .pill,.theme-factory .chip,.theme-factory .tag{border-radius:4px}
+.theme-factory .badge{background:linear-gradient(135deg,#5a4a32,#3a2f20);color:#E6DED0;border:1px solid #6B5D4D;border-radius:8px}
+.theme-factory .badge .ib{background:rgba(0,0,0,.3)}
+.theme-factory #lvlPill{background:#3A1C19!important;color:#E07A5F!important}
+.theme-factory .lv i{background:#2E2924} .theme-factory .lv.done i{background:#6B5D4D} .theme-factory .lv.cur i{background:repeating-linear-gradient(45deg,#C9A24A 0 6px,#B5651D 6px 12px)} .theme-factory .lv.cur{color:#C9A24A}
+.theme-factory .tabbar{background:linear-gradient(180deg,#1F1C19,#141210);border-top:2px solid #000;box-shadow:0 -1px 0 #3A342C}
+.theme-factory .tab{color:#6F665A} .theme-factory .tab.on{color:#C9A24A} .theme-factory .tab.on .ic{background:#C9A24A}
+.theme-factory .chip.on{background:#B5651D;color:#fff}
+.theme-factory .limit .ring:after{background:#24211D;color:#E6DED0}
+.theme-factory .auth,.theme-factory .tut{background:radial-gradient(120% 60% at 50% 0%,#2E2924 0%,#171614 70%)}
+.theme-factory .bubble{background:#2A2622;color:var(--ink)}
+.theme-factory .m.l{background:#2A2622} .theme-factory .m.helper{background:#2E2618;border-color:#4A3E28}
+.theme-factory .ex{background:#2E2924;border-left-color:#B5651D}
+.theme-factory .si .ib{filter:saturate(.4) brightness(.8)}
+.theme-factory .sw{background:#38332C} .theme-factory .sw.on{background:#B5651D}
+.theme-factory .toast{background:#C9A24A;color:#171614}
+.theme-factory .fx{background:
+  radial-gradient(40% 30% at 20% 30%,rgba(160,150,140,.10),transparent 70%),
+  radial-gradient(35% 25% at 80% 60%,rgba(160,150,140,.08),transparent 70%),
+  radial-gradient(50% 30% at 50% 95%,rgba(181,101,29,.10),transparent 70%);
+  animation:smog 18s ease-in-out infinite alternate;inset:0 -12%}
+.theme-factory .fx:after{content:"";position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes smog{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
 @media (max-width:520px){
   body{padding:0}
   .ptitle{display:none}
@@ -544,7 +678,7 @@ body.noleo .leo-opt{display:none!important}
         <div class="si" data-sw="dark"><span class="ib tg4"><i class="ic i-moon"></i></span>Тёмная тема<span class="sw" id="sw-dark"></span></div>
         <div class="si" data-sw="hints"><span class="ib" style="background:#FFF1D6" id="hintsIc"></span>Подсказки героев<span class="sw" id="sw-hints"></span></div>
         <div class="si" id="tutRow"><span class="ib tg3"><i class="ic i-book"></i></span>Как пользоваться<span class="v"><i class="ic i-right"></i></span></div>
-        <div class="si" data-go="mascot"><span class="ib tg2"><i class="ic i-spark"></i></span>Лео и команда<span class="v"><i class="ic i-right"></i></span></div>
+        <div class="si" data-go="mascot"><span class="ib tg2"><i class="ic i-spark"></i></span>Персонаж и тема<span class="v"><span id="themeV"></span><i class="ic i-right"></i></span></div>
         <div class="si" data-toast="Мы не продаём и не передаём твои данные"><span class="ib tg1"><i class="ic i-shield"></i></span>Конфиденциальность<span class="v"><i class="ic i-right"></i></span></div>
       </div>
       <div class="out" id="logout" style="cursor:pointer"><i class="ic i-out"></i>Выйти из аккаунта</div>
@@ -557,7 +691,8 @@ body.noleo .leo-opt{display:none!important}
         <div id="bigLeo" style="display:inline-block"></div>
         <div class="h" style="font-size:18px;margin-top:4px" id="bigName">Лео, леопард</div>
         <div class="muted" id="bigRole" style="font-weight:700;color:var(--coral)">Главный напарник</div>
-        <p class="muted" style="margin-top:6px;line-height:1.45" id="leoSays">Нажми на героя — он представится своим голосом.</p>
+        <p class="muted" style="margin-top:6px;line-height:1.45" id="leoSays">Нажми на героя — он представится своим голосом. У каждого своя тема приложения.</p>
+        <div id="chooseBox" class="tchoose"></div>
       </div>
       <div class="grp">Команда</div>
       <div class="team" id="team"></div>
@@ -565,6 +700,7 @@ body.noleo .leo-opt{display:none!important}
       <div class="moods" id="moods"></div>
     </div>
 
+    <div class="fx" id="fx"></div>
     <div class="toast" id="toast"></div>
   </div>
 
@@ -691,7 +827,7 @@ const XP_BASE = 10, BOOST = 3, XP_LEVEL = 300;   // 10 XP × 3 = 30 XP за от
 const XP_ANSWER = XP_BASE * BOOST;
 
 /* ================= state (сохраняется в браузере) ================= */
-const DEFAULT = { onboarded:false, placed:false, level:'A1', xp:0, unit:0, limit:40, hist:[], total:0, right:0,
+const DEFAULT = { theme:'leo', onboarded:false, placed:false, level:'A1', xp:0, unit:0, limit:40, hist:[], total:0, right:0,
   goal:20, lang:0, accent:'US', voiceName:'', voiceOn:true, remind:true, dark:false, hints:true, words:[] };
 let S = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem('es-state') || '{}'));
 const save = () => localStorage.setItem('es-state', JSON.stringify(S));
@@ -699,7 +835,20 @@ const GOALS = [10,20,30,50], LANGS = ['Русский','English','Кыргызч
 const TAGS = [['new','новое'],['learn','учу'],['done','знаю']];
 const P = () => PROGRAM[S.level];
 const nextLv = () => LEVELS[LEVELS.indexOf(S.level)+1];
-document.body.classList.toggle('dark', S.dark); document.body.classList.toggle('noleo', !S.hints);
+const THEMES = {
+  leo:   {cls:'',              name:'Саванна',        hello:"Back to the savanna! Let's learn.",             emoji:'🐆'},
+  bear:  {cls:'theme-frost',   name:'Снежная',        hello:"Brrr! Welcome to the snow, buddy!",            emoji:'❄️'},
+  owl:   {cls:'theme-library', name:'Библиотека',     hello:"Welcome to my library. Quiet, please. Hoo!",   emoji:'📚'},
+  shelby:{cls:'theme-factory', name:'Старая фабрика', hello:"Welcome to the factory, bab. Mind your step.", emoji:'🏭'},
+};
+const comp = () => S.theme || 'leo';
+function applyTheme() {
+  document.body.classList.remove('theme-frost','theme-library','theme-factory');
+  const t = THEMES[comp()]; if (t.cls) document.body.classList.add(t.cls);
+  document.body.classList.toggle('dark', S.dark && comp() === 'leo');
+  document.body.classList.toggle('noleo', !S.hints);
+}
+applyTheme();
 
 /* ================= голос: мягкий и живой ================= */
 const SOFT = ['Samantha','Ava','Allison','Susan','Serena','Kate','Martha','Aria','Jenny','Libby','Sonia','Zira','Karen','Moira','Tessa','Emma','Natasha','Female'];
@@ -765,6 +914,8 @@ function voiceFor(h) {
 }
 /* Шелби: настоящая озвучка с бирмингемским акцентом (Gemini TTS), браузерный голос — только запасной */
 const SHELBY_AUDIO = {"Alright, bab! I'm Shelby, from Birmingham. Stick with me, and you'll be talking proper English in no time.": "audio/shelby-intro.m4a", "Right, bab. Two of them are rubbish. Pick from the other two, yeah?": "audio/shelby-hint.m4a", "Finished your lessons? Come and have a chat with me, bab. I'll sort your pronunciation out.": "audio/shelby-path.m4a", "Alright, bab! We're the team.": "audio/shelby-tut.m4a", "Alright, bab! Say water like this: waw-tuh. Not wairter. That's just me Brummie accent.": "audio/shelby-tip1.m4a", "Bostin', that! Now, the T-H sound, bab: tongue between your teeth. Think. Three. Thanks.": "audio/shelby-tip2.m4a", "Tara-a-bit, bab! That's Brummie for see you later. But you just say: see you later.": "audio/shelby-tip3.m4a"};
+Object.assign(SHELBY_AUDIO, {"Bostin'! That's right, bab.": "audio/shelby-ok1.m4a", "Spot on, bab. Proper job, that.": "audio/shelby-ok2.m4a", "You got it, bab! Nice one.": "audio/shelby-ok3.m4a", "Not quite, bab. Have another look.": "audio/shelby-bad1.m4a", "Ah, close, bab. Don't you worry about it.": "audio/shelby-bad2.m4a", "Well done, bab! New level! I'm proper proud of you.": "audio/shelby-ok2.m4a", "Welcome to the factory, bab. Mind your step.": "audio/shelby-intro.m4a"});
+const SHELBY_OK = ["Bostin'! That's right, bab.", "Spot on, bab. Proper job, that.", "You got it, bab! Nice one."], SHELBY_BAD = ["Not quite, bab. Have another look.", "Ah, close, bab. Don't you worry about it."], SHELBY_LVL = "Well done, bab! New level! I'm proper proud of you.";
 const shelbyAudio = new Audio(); shelbyAudio.preload = 'auto';
 let audioUnlocked = false;
 document.addEventListener('pointerdown', () => {            // iOS: «разблокировать» плеер первым касанием
@@ -805,7 +956,7 @@ const SCR = {
   lesson:{t:'Урок', l:'back'}, quiz:{t:'', l:'quitx'}, result:{t:'Итог', l:'close'},
   chat:{t:'Разговор с Лео', l:'back'}, progress:{t:'Прогресс', l:'close', tab:'progress'},
   vocab:{t:'Мои слова', l:'close', tab:'vocab'}, settings:{t:'Настройки', l:'close', tab:'settings'},
-  mascot:{t:'Лео и команда', l:'back'},
+  mascot:{t:'Персонаж и тема', l:'back'},
 };
 let cur = null, stack = [];
 function go(id, {push=true, back=false} = {}) {
@@ -918,7 +1069,7 @@ const RENDER = {
     $('#prGo').onclick = () => home(false);
   },
   home() {
-    $('#heroLeo').innerHTML = leo(96);
+    $('#heroLeo').innerHTML = hero(comp(), 96);
     const hl = $('#heroLeo svg'); Object.assign(hl.style, {position:'absolute', right:'6px', top:'4px', zIndex:1, filter:'drop-shadow(0 6px 10px rgba(0,0,0,.3))'});
     hl.onclick = () => go('mascot');
     const n = nextLv();
@@ -978,6 +1129,7 @@ const RENDER = {
     $('#profSub').textContent = `@samir · ${S.level} · с декабря 2026`;
     $('#goalV').textContent = `${S.goal} ответов`;
     $('#langV').textContent = LANGS[S.lang];
+    $('#themeV').textContent = THEMES[comp()].emoji + ' ' + THEMES[comp()].name;
     $('#voiceV').textContent = shortName(curVoice());
     $('#hintsIc').innerHTML = `<svg width="26" height="26" viewBox="0 0 200 200"><use href="#leo-base"/><use href="#e-open"/><use href="#m-smile"/></svg>`;
     ['remind','dark','hints','voiceOn'].forEach(k => $('#sw-'+k).classList.toggle('on', S[k]));
@@ -993,12 +1145,21 @@ const RENDER = {
     $('#bigLeo').innerHTML = leo(130);
     const T = [['leo','Лео, леопард','Главный напарник',"Hi! I'm Leo, your English buddy. Let's do this together!",'Привет! Я Лео — твой напарник. Вместе дойдём до цели!'],
       ...Object.entries(HELPERS).map(([k,h]) => [k, h.ru, h.role, h.intro.en, h.intro.ru])];
+    const keyOf = i => T[i][0];
+    const chooseBtn = k => { const t = THEMES[k];
+      $('#chooseBox').innerHTML = k === comp() ? `<div class="btn ghost" style="pointer-events:none">✓ Твой персонаж · ${t.emoji} ${t.name}</div>`
+        : `<div class="btn" id="chooseGo">Выбрать: тема «${t.name}» ${t.emoji}</div>`;
+      const b = $('#chooseGo'); if (b) b.onclick = () => {
+        S.theme = k; save(); applyTheme(); chooseBtn(k); toast(`Тема «${t.name}» включена ${t.emoji}`);
+        sayAs(k, t.hello, true);
+      }; };
+    chooseBtn(comp());
     $('#team').innerHTML = T.map((t,i) => `<div class="mood" data-t="${i}"><div style="display:flex;justify-content:center">${hero(t[0],84)}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join('');
     $$('#team .mood').forEach(el => el.onclick = () => {
       const t = T[el.dataset.t]; $$('#team .mood').forEach(x => x.classList.toggle('on', x === el));
       $('#bigLeo').innerHTML = hero(t[0], 130); $('#bigName').textContent = t[1]; $('#bigRole').textContent = t[2];
       $('#bigLeo').classList.remove('bounce'); void $('#bigLeo').offsetWidth; $('#bigLeo').classList.add('bounce');
-      $('#leoSays').innerHTML = `«${t[3]}»<br><span style="font-size:12px">${t[4]}</span>`; sayAs(t[0], t[3], true);
+      $('#leoSays').innerHTML = `«${t[3]}»<br><span style="font-size:12px">${t[4]}</span>`; sayAs(t[0], t[3], true); chooseBtn(t[0]);
     });
     $('#moods').innerHTML = M.map((m,i) => `<div class="mood" data-i="${i}"><div style="display:flex;justify-content:center">${leo(84,m[2],m[3],m[4])}</div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
     $$('#moods .mood').forEach(el => el.onclick = () => {
@@ -1060,7 +1221,7 @@ $('#goalRow').onclick = () => { S.goal = GOALS[(GOALS.indexOf(S.goal)+1) % GOALS
 $('#langRow').onclick = () => { S.lang = (S.lang+1) % LANGS.length; save(); RENDER.settings(); };
 $$('[data-sw]').forEach(r => r.onclick = () => {
   const k = r.dataset.sw; S[k] = !S[k]; save();
-  if (k === 'dark') document.body.classList.toggle('dark', S.dark);
+  if (k === 'dark') { if (comp() !== 'leo') { S.dark = false; save(); toast('Тёмная тема — только для темы Лео'); } applyTheme(); }
   if (k === 'hints') document.body.classList.toggle('noleo', !S.hints);
   if (k === 'remind') toast(S.remind ? 'Напомню в 19:00 ⏰' : 'Напоминания выключены');
   if (k === 'voiceOn') { toast(S.voiceOn ? 'Лео снова говорит 🔊' : 'Лео молчит 🔇'); if (S.voiceOn) say('Yay, I can talk again!', 'happy'); }
@@ -1073,7 +1234,7 @@ $('#voiceRow').onclick = () => {
   S.voiceName = top[(i+1) % top.length].name; save(); RENDER.settings();
   say("Hi! I'm Leo. Let's learn English together!", 'happy', true);
 };
-$('#resetAll').onclick = () => { localStorage.removeItem('es-state'); S = Object.assign({}, DEFAULT); document.body.classList.remove('dark','noleo'); resetChat(); stack = []; go('auth', {push:false, back:true}); toast('Прогресс сброшен — начнём сначала'); };
+$('#resetAll').onclick = () => { localStorage.removeItem('es-state'); S = Object.assign({}, DEFAULT); applyTheme(); resetChat(); stack = []; go('auth', {push:false, back:true}); toast('Прогресс сброшен — начнём сначала'); };
 
 /* ================= quiz (lesson / level / placement) ================= */
 let quizMode = 'level', QS = [], qi = 0, score = 0, picked = false, leveled = false, gained = 0;
@@ -1141,12 +1302,15 @@ function answer(i) {
   }
   save();
   $('#fb').innerHTML = `<div class="fb ${ok?'':'bad'}" style="align-items:center">
-    <span class="leo-opt" style="flex:none">${ok ? leo(46,'e-happy','m-open') : leo(46,'e-think','m-hmm')}</span>
+    <span class="leo-opt" style="flex:none">${comp() !== 'leo' ? hero(comp(),46) : ok ? leo(46,'e-happy','m-open') : leo(46,'e-think','m-hmm')}</span>
     <div><b>${ok ? 'Верно!' : 'Не совсем.'}</b> ${ok ? `+${XP_ANSWER} XP <span class="boost">⚡×3</span><br>` : ''}${q.why}</div></div>`;
   const n = $('#next'); n.classList.remove('off');
   n.innerHTML = (qi === QS.length - 1 ? 'Результат' : 'Дальше') + ' <i class="ic i-arrow"></i>';
   const full = q.q.replace('___', q.o[q.a]);
-  say(ok ? `${pick1(PRAISE)} ${full}` : `${pick1(COMFORT)} The answer is: ${full}`, ok ? 'happy' : 'soft');
+  const c = comp();
+  if (c === 'shelby') sayAs('shelby', pick1(ok ? SHELBY_OK : SHELBY_BAD));
+  else if (c !== 'leo') sayAs(c, ok ? `${pick1(PRAISE)} ${full}` : `${pick1(COMFORT)} The answer is: ${full}`);
+  else say(ok ? `${pick1(PRAISE)} ${full}` : `${pick1(COMFORT)} The answer is: ${full}`, ok ? 'happy' : 'soft');
 }
 function flyXP() {
   const d = document.createElement('div'); d.className = 'xpfly'; d.textContent = `+${XP_ANSWER} XP`;
@@ -1166,7 +1330,7 @@ function showResult() {
     : score >= 2 ? ['e-open','m-smile',[],'Неплохо!'] : ['e-think','m-hmm',[],'Давай ещё раз'];
   go('result', {push:false});
   $('#scr-result').innerHTML = `<div class="res">
-    <div class="bounce" style="display:inline-block">${leo(leveled?170:150, e, m, ex)}</div>
+    <div class="bounce" style="display:inline-block">${comp() !== 'leo' ? hero(comp(), leveled?170:150) : leo(leveled?170:150, e, m, ex)}</div>
     <h2>${title}</h2>
     ${leveled ? `<p class="muted" style="margin:0 0 14px;line-height:1.5">Открыта программа <b>${leveled} · ${LVNAME[leveled]}</b>: ${PROGRAM[leveled].units.map(u=>u.gram).join(', ')}.</p>` : `<div class="big">${score}/${n}</div>`}
     <div class="xpcard"><div><span class="muted">Получено</span><br><b>+${gained} XP</b> <span class="boost">⚡×3</span></div><div style="text-align:right"><span class="muted">без буста было бы</span><br><b style="color:var(--muted)">+${gained/BOOST} XP</b></div></div>
@@ -1176,7 +1340,9 @@ function showResult() {
     <div class="btn ghost" data-go="progress" style="margin-top:10px">Посмотреть прогресс</div></div>`;
   $('#rHome').onclick = () => home();
   $('#rAgain').onclick = () => leveled ? (stack = [], openLesson(0)) : startQuiz(quizMode === 'lesson' ? 'lesson' : 'level');
-  if (leveled) { confetti(); setTimeout(confetti, 900); say(`Congratulations! You reached level ${leveled}! I am so proud of you!`, 'excited'); }
+  if (leveled) { confetti(); setTimeout(confetti, 900);
+    if (comp() === 'shelby') sayAs('shelby', SHELBY_LVL); else if (comp() !== 'leo') sayAs(comp(), `Congratulations! You reached level ${leveled}!`);
+    else say(`Congratulations! You reached level ${leveled}! I am so proud of you!`, 'excited'); }
   else say(score >= 4 ? 'Amazing work today!' : score >= 2 ? 'Not bad at all! Keep going.' : "Don't worry. Let's practice again!", score >= 2 ? 'happy' : 'soft');
 }
 
