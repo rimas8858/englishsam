@@ -220,13 +220,14 @@ body{padding:24px;min-height:100vh;display:flex;flex-direction:column;align-item
 .scr.back.on{animation:slideb .28s ease}
 @keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 @keyframes slideb{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
-.tabbar{transition:margin .2s} .tabbar.hide{display:none}
+.tabbar.hide{display:none}
 .tab{cursor:pointer;flex:1}
-[data-go],.opt,.btn,.si,.chip,.tag,.snd,.vw,.mood,.tile{cursor:pointer}
-.btn,.tile,.opt,.mood,.chip{transition:transform .12s}
-.btn:active,.tile:active,.opt:active,.mood:active,.chip:active{transform:scale(.97)}
+[data-go],.opt,.btn,.si,.chip,.tag,.snd,.vw,.mood,.tile,.unit{cursor:pointer}
+.btn,.tile,.opt,.mood,.chip,.unit{transition:transform .12s}
+.btn:active,.tile:active,.opt:active,.mood:active,.chip:active,.unit:active{transform:scale(.97)}
 .btn.off{background:var(--line);color:var(--muted);pointer-events:none}
 .btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.link{display:block;text-align:center;color:var(--brand);font-weight:800;font-size:14px;padding:12px 0;cursor:pointer}
 #scr-auth{padding:0}
 .auth{min-height:100%}
 .field input{border:0;outline:0;background:transparent;font:inherit;color:var(--ink);flex:1;min-width:0}
@@ -234,8 +235,12 @@ body{padding:24px;min-height:100vh;display:flex;flex-direction:column;align-item
 .field.err{border-color:var(--bad);animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .hero .leo{cursor:pointer}
+.hero .pills{display:flex;gap:6px}
+.pill.boost{background:#0F2A2E!important;color:var(--sun)!important}
+.boost{display:inline-block;background:#0F2A2E;color:var(--sun);font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;vertical-align:1px}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)} .opt.wrong .k{background:var(--bad);color:#fff}
 .opt.dim{opacity:.55}
+.opt.pick{border-color:var(--brand);background:var(--soft)}
 .opt .ic.bad{color:var(--bad)}
 .fb.bad{background:var(--badbg)} .fb.bad b{color:var(--bad)}
 .fb{animation:pop .25s ease}
@@ -243,13 +248,30 @@ body{padding:24px;min-height:100vh;display:flex;flex-direction:column;align-item
 .q u.filled{padding:0 4px;color:var(--brand)}
 .bounce{animation:bounce .5s ease}
 @keyframes bounce{30%{transform:translateY(-12px) scale(1.05)}60%{transform:translateY(2px)}}
+.xpfly{position:absolute;left:50%;top:40%;transform:translateX(-50%);font-family:var(--head);font-weight:700;font-size:28px;color:var(--brand);pointer-events:none;z-index:25;animation:xpfly 1s ease forwards;text-shadow:0 2px 0 #fff}
+@keyframes xpfly{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
 .res{text-align:center;padding-top:10px}
 .res h2{font-family:var(--head);font-size:24px;margin:6px 0 6px}
 .res .big{font-family:var(--head);font-size:46px;color:var(--brand)}
-.empty{text-align:center;color:var(--muted);font-weight:600;padding:20px 0;font-size:14px}
-.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
+.xpcard{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 16px;text-align:left}
+.xpcard b{font-family:var(--head);font-size:18px;color:var(--brand)}
+.lvbig{font-family:var(--head);font-size:56px;font-weight:700;color:var(--coral);line-height:1}
+.empty{text-align:center;color:var(--muted);font-weight:600;padding:16px 0;font-size:14px}
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:40;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .search input{border:0;outline:0;background:transparent;font:inherit;color:var(--ink);flex:1}
+.a-{background:var(--line)}
+/* lessons list */
+.unit{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:10px;margin-bottom:10px;border:2px solid transparent}
+.unit img{width:60px;height:60px;border-radius:14px;object-fit:cover}
+.unit .tx{flex:1} .unit b{display:block;font-size:15px;font-weight:800} .unit span{font-size:12px;color:var(--muted);font-weight:600}
+.unit .st{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.unit .st .ic{width:16px;height:16px}
+.unit.done .st{background:var(--okbg);color:var(--ok)}
+.unit.now{border-color:var(--brand)} .unit.now .st{background:var(--brand);color:#fff}
+.unit.lock{opacity:.5} .unit.lock .st{background:var(--line);color:var(--muted)}
+.lvhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lvhead .lvb{width:54px;height:54px;border-radius:16px;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:18px}
 /* chat */
 #scr-chat.on{display:flex;flex-direction:column;padding-bottom:12px}
 .msgs{flex:1;display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding-bottom:10px;scrollbar-width:none}
@@ -262,20 +284,40 @@ body{padding:24px;min-height:100vh;display:flex;flex-direction:column;align-item
 .chatin input{flex:1;height:48px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 14px;font:inherit;font-weight:600;color:var(--ink);outline:0}
 .chatin input:focus{border-color:var(--brand)}
 .chatin .btn{width:48px;height:48px;border-radius:16px}
+/* tutorial */
+.tut{position:absolute;inset:0;z-index:30;background:radial-gradient(120% 60% at 50% 0%,#D5ECE7 0%,var(--bg) 70%);display:none;flex-direction:column;padding:56px 24px 28px}
+.tut.on{display:flex;animation:pop .3s ease}
+.tut .skip{position:absolute;top:56px;right:22px;color:var(--muted);font-weight:800;font-size:14px;cursor:pointer;z-index:2}
+.tut .art{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.tut .art .bubbleic{width:120px;height:120px;border-radius:36px;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--brand);box-shadow:0 20px 40px -20px rgba(15,42,46,.35)}
+.tut .art .bubbleic .ic{width:56px;height:56px}
+.tut .art .mini{position:absolute;right:-50px;bottom:-38px}
+.tut h2{font-family:var(--head);font-size:23px;font-weight:700;text-align:center;line-height:1.25}
+.tut h2 span{color:var(--coral)}
+.tut p{text-align:center;color:var(--muted);font-weight:500;font-size:15px;line-height:1.5;margin:10px 0 22px;min-height:68px}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:18px}
+.dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:.25s}
+.dots i.on{width:24px;background:var(--brand)}
+.tut .slide{animation:slide .3s ease}
+/* confetti */
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:35}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(820px) rotate(720deg);opacity:.3}}
 /* dark theme */
 body.dark{--page:#0B1516;--bg:#0F1E20;--card:#17292C;--ink:#EAF2F1;--muted:#8FA3A3;--line:#24393C;--soft:#1C3A3A;--okbg:#143326;--badbg:#3A1C1E}
 body.dark .limit .ring:after{background:var(--card)}
 body.dark .phone{box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 10px #000}
 body.dark .chip.on{background:var(--brand)}
-body.dark .auth{background:radial-gradient(120% 60% at 50% 0%,#16393A 0%,var(--bg) 70%)}
+body.dark .auth,body.dark .tut{background:radial-gradient(120% 60% at 50% 0%,#16393A 0%,var(--bg) 70%)}
 body.dark .toast{background:#EAF2F1;color:#0F1E20}
+body.dark .xpfly{text-shadow:none}
 body.noleo .leo-opt{display:none!important}
-/* phone-sized screens: go full screen */
 @media (max-width:520px){
   body{padding:0}
   .ptitle{display:none}
   .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
   .status{display:none}
+  .tut,.tut .skip{padding-top:28px;top:auto} .tut .skip{top:20px}
 }
 </style>
 </head>
@@ -309,7 +351,7 @@ body.noleo .leo-opt{display:none!important}
   <g id="leo-spark" fill="#FFC857"><path d="M22 40 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z"/><path d="M178 26 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path d="M176 150 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/></g>
 </defs></svg>
 
-<div class="ptitle"><h1 class="title">EnglishSam <span>прототип</span></h1><p>Нажимай всё: кнопки, вкладки, ответы, слова, переключатели, Лео</p></div>
+<div class="ptitle"><h1 class="title">EnglishSam <span>прототип</span></h1><p>Туториал · тест уровня · своя программа на каждый уровень · XP ×3 · живой голос Лео</p></div>
 
 <div class="phone" id="phone">
   <div class="status"><span id="clock">9:41</span><span>●●● 100%</span></div>
@@ -321,7 +363,7 @@ body.noleo .leo-opt{display:none!important}
     <div class="scr" id="scr-auth">
       <div class="auth">
         <div id="authLeo" style="margin:0 auto"></div>
-        <div class="hello"><h2>Привет! Я <span>Лео</span></h2><p>Помогу дойти до C1.<br>Войди, чтобы сохранить прогресс.</p></div>
+        <div class="hello"><h2>Привет! Я <span>Лео</span></h2><p>Помогу выучить английский.<br>Войди, чтобы сохранить прогресс.</p></div>
         <div class="btn tg" id="tgLogin"><i class="ic i-send"></i>Продолжить с Telegram</div>
         <div class="or">или по почте</div>
         <label class="field" id="fMail"><i class="ic i-mail"></i><input id="mail" type="email" placeholder="Email" value="samir@example.com"></label>
@@ -331,47 +373,50 @@ body.noleo .leo-opt{display:none!important}
       </div>
     </div>
 
+    <!-- PLACEMENT INTRO -->
+    <div class="scr" id="scr-placeIntro">
+      <div class="res">
+        <div id="piLeo" style="display:inline-block"></div>
+        <h2>Определим твой уровень</h2>
+        <p class="muted" style="font-size:14px;line-height:1.5;margin-bottom:18px">7 вопросов, ~2 минуты. Вопросы подстраиваются под тебя: ответил верно — следующий сложнее.</p>
+        <div class="card" style="text-align:left">
+          <div class="si" style="border:none;padding:4px 0"><span class="ib tg1"><i class="ic i-target"></i></span>Уровни от A1 до C2</div>
+          <div class="si" style="border:none;padding:4px 0"><span class="ib tg2"><i class="ic i-book"></i></span>Подберу программу под тебя</div>
+          <div class="si" style="border:none;padding:4px 0"><span class="ib tg3"><i class="ic i-spark"></i></span>Можно пройти заново в настройках</div>
+        </div>
+        <div class="btn" id="placeStart">Начать тест <i class="ic i-arrow"></i></div>
+        <span class="link" id="placeSkip">Я новичок — начать с A1</span>
+      </div>
+    </div>
+
+    <!-- PLACEMENT RESULT -->
+    <div class="scr" id="scr-placeResult"></div>
+
     <!-- HOME -->
     <div class="scr" id="scr-home">
       <div class="hero"><img src="img/travel.jpg" alt="">
         <span id="heroLeo" class="leo-opt"></span>
         <div class="in">
-          <span class="pill"><i class="ic i-flame"></i><span id="streak">7 дней подряд</span></span>
+          <div class="pills"><span class="pill"><i class="ic i-flame"></i>7 дней подряд</span><span class="pill boost">⚡ XP ×3</span></div>
           <h2>Привет, Самир!</h2>
           <p id="heroTxt"></p>
-          <div class="bar"><i id="heroBar"></i></div>
+          <div class="bar"><i id="heroBar" style="transition:width .5s"></i></div>
         </div>
       </div>
       <div class="limit"><div class="ring" id="ring"></div><div><b id="limitTxt"></b><div class="muted">сообщений · обновится в 00:00</div></div></div>
       <div class="grid2">
-        <div class="tile" data-go="lesson"><img src="img/suitcase.jpg" alt=""><div><b>Урок дня</b><span>Present Perfect</span></div></div>
-        <div class="tile" data-go="chat"><img src="img/talk.jpg" alt=""><div><b>Разговор</b><span>Тема: путешествия</span></div></div>
-        <div class="tile" data-go="vocab"><img src="img/brain.jpg" alt=""><div><b>Повторение</b><span id="reviewTxt">12 слов ждут</span></div></div>
-        <div class="tile" data-quiz><img src="img/target.jpg" alt=""><div><b>Тест</b><span>Проверь уровень</span></div></div>
+        <div class="tile" id="tLesson"><img id="tLessonImg" src="img/suitcase.jpg" alt=""><div><b>Урок дня</b><span id="tLessonSub"></span></div></div>
+        <div class="tile" data-go="chat"><img src="img/talk.jpg" alt=""><div><b>Разговор</b><span id="tChatSub"></span></div></div>
+        <div class="tile" data-go="vocab"><img src="img/brain.jpg" alt=""><div><b>Повторение</b><span id="reviewTxt"></span></div></div>
+        <div class="tile" data-quiz><img src="img/target.jpg" alt=""><div><b>Тест</b><span id="tQuizSub"></span></div></div>
       </div>
     </div>
 
+    <!-- LESSONS LIST (program) -->
+    <div class="scr" id="scr-lessons"></div>
+
     <!-- LESSON -->
-    <div class="scr" id="scr-lesson">
-      <div class="cover"><img src="img/suitcase.jpg" alt="">
-        <span class="pill"><i class="ic i-plane"></i>Travel</span>
-        <div class="t"><b>Travel plans</b><span>Present Perfect · 5 новых слов · ~7 мин</span></div>
-      </div>
-      <div class="card">
-        <div class="h">Правило</div>
-        <p style="font-size:14px;line-height:1.5;margin-top:6px;font-weight:500">Present Perfect: когда важен <b>результат</b> к настоящему моменту, а не точное время.</p>
-        <div class="ex" data-say="I have visited Paris twice." style="cursor:pointer">I <b>have visited</b> Paris twice. 🔊<br><em>Я был в Париже дважды.</em></div>
-      </div>
-      <div class="card">
-        <div class="h" style="margin-bottom:4px">Новые слова</div>
-        <div class="w"><div><b>itinerary</b><div class="t">маршрут поездки</div></div><span class="snd" data-say="itinerary"><i class="ic i-vol"></i></span></div>
-        <div class="w"><div><b>layover</b><div class="t">пересадка</div></div><span class="snd" data-say="layover"><i class="ic i-vol"></i></span></div>
-        <div class="w"><div><b>to book</b><div class="t">бронировать</div></div><span class="snd" data-say="to book"><i class="ic i-vol"></i></span></div>
-        <div class="w"><div><b>sightseeing</b><div class="t">осмотр достопримечательностей</div></div><span class="snd" data-say="sightseeing"><i class="ic i-vol"></i></span></div>
-        <div class="w"><div><b>to postpone</b><div class="t">откладывать</div></div><span class="snd" data-say="to postpone"><i class="ic i-vol"></i></span></div>
-      </div>
-      <div class="btn" data-quiz>Начать упражнение <i class="ic i-arrow"></i></div>
-    </div>
+    <div class="scr" id="scr-lesson"></div>
 
     <!-- QUIZ -->
     <div class="scr" id="scr-quiz"></div>
@@ -391,6 +436,8 @@ body.noleo .leo-opt{display:none!important}
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center"><span class="h">Твой уровень</span><span class="pill" id="lvlPill" style="background:#FFE6DF;color:var(--coral)"></span></div>
         <div class="lvls" id="lvls"></div>
+        <div style="display:flex;justify-content:space-between;margin:10px 0 6px" class="muted"><span id="xpL"></span><span id="xpR"></span></div>
+        <div class="bar"><i id="xpBar" style="transition:width .5s"></i></div>
       </div>
       <div class="card"><span class="h">Последние 8 ответов</span><div class="ans" id="ans"></div></div>
       <div class="stat3">
@@ -405,7 +452,7 @@ body.noleo .leo-opt{display:none!important}
       <label class="search"><i class="ic i-search"></i><input id="q" placeholder="Поиск по словам" autocomplete="off"></label>
       <div class="chips" id="chips"></div>
       <div class="card" id="words"></div>
-      <div class="btn" data-quiz><i class="ic i-brain"></i><span id="repeatTxt">Повторить слова</span></div>
+      <div class="btn" data-quiz id="repeatBtn"><i class="ic i-brain"></i><span id="repeatTxt">Повторить слова</span></div>
     </div>
 
     <!-- SETTINGS -->
@@ -415,17 +462,25 @@ body.noleo .leo-opt{display:none!important}
       <div class="set">
         <div class="si" id="goalRow"><span class="ib tg2"><i class="ic i-target"></i></span>Цель в день<span class="v"><span id="goalV"></span><i class="ic i-right"></i></span></div>
         <div class="si" data-sw="remind"><span class="ib tg3"><i class="ic i-bell"></i></span>Напоминание в 19:00<span class="sw" id="sw-remind"></span></div>
-        <div class="si"><span class="ib tg1"><i class="ic i-vol"></i></span>Произношение<span class="seg" id="accent"><span data-a="US">US</span><span data-a="UK">UK</span></span></div>
+        <div class="si" id="retest"><span class="ib tg1"><i class="ic i-chart"></i></span>Пройти тест уровня заново<span class="v"><i class="ic i-right"></i></span></div>
+      </div>
+      <div class="grp">Голос Лео</div>
+      <div class="set">
+        <div class="si"><span class="ib tg1"><i class="ic i-vol"></i></span>Акцент<span class="seg" id="accent"><span data-a="US">US</span><span data-a="UK">UK</span></span></div>
+        <div class="si" id="voiceRow"><span class="ib tg4"><i class="ic i-mic"></i></span>Голос<span class="v"><span id="voiceV"></span><i class="ic i-right"></i></span></div>
+        <div class="si" data-sw="voiceOn"><span class="ib tg2"><i class="ic i-msg"></i></span>Лео говорит вслух<span class="sw" id="sw-voiceOn"></span></div>
       </div>
       <div class="grp">Приложение</div>
       <div class="set">
         <div class="si" id="langRow"><span class="ib tg1"><i class="ic i-globe"></i></span>Язык объяснений<span class="v"><span id="langV"></span><i class="ic i-right"></i></span></div>
         <div class="si" data-sw="dark"><span class="ib tg4"><i class="ic i-moon"></i></span>Тёмная тема<span class="sw" id="sw-dark"></span></div>
         <div class="si" data-sw="hints"><span class="ib" style="background:#FFF1D6" id="hintsIc"></span>Подсказки Лео<span class="sw" id="sw-hints"></span></div>
+        <div class="si" id="tutRow"><span class="ib tg3"><i class="ic i-book"></i></span>Как пользоваться<span class="v"><i class="ic i-right"></i></span></div>
         <div class="si" data-go="mascot"><span class="ib tg2"><i class="ic i-spark"></i></span>Познакомиться с Лео<span class="v"><i class="ic i-right"></i></span></div>
         <div class="si" data-toast="Мы не продаём и не передаём твои данные"><span class="ib tg1"><i class="ic i-shield"></i></span>Конфиденциальность<span class="v"><i class="ic i-right"></i></span></div>
       </div>
       <div class="out" id="logout" style="cursor:pointer"><i class="ic i-out"></i>Выйти из аккаунта</div>
+      <span class="link" id="resetAll" style="color:var(--muted);font-size:12px">Сбросить прогресс (для демо)</span>
     </div>
 
     <!-- MASCOT -->
@@ -433,7 +488,7 @@ body.noleo .leo-opt{display:none!important}
       <div class="card" style="text-align:center;padding:14px 16px">
         <div id="bigLeo" style="display:inline-block"></div>
         <div class="h" style="font-size:18px;margin-top:4px">Лео, леопард</div>
-        <p class="muted" style="margin-top:6px;line-height:1.45" id="leoSays">Твой напарник по английскому: хвалит, подсказывает и не даёт бросить серию.</p>
+        <p class="muted" style="margin-top:6px;line-height:1.45" id="leoSays">Твой напарник по английскому: хвалит, подсказывает и не даёт бросить серию. Нажми на эмоцию — Лео скажет её вслух.</p>
       </div>
       <div class="moods" id="moods"></div>
     </div>
@@ -443,10 +498,19 @@ body.noleo .leo-opt{display:none!important}
 
   <div class="tabbar" id="tabbar">
     <div class="tab" data-tab="home"><i class="ic i-house"></i>Главная</div>
-    <div class="tab" data-tab="lesson"><i class="ic i-book"></i>Уроки</div>
+    <div class="tab" data-tab="lessons"><i class="ic i-book"></i>Уроки</div>
     <div class="tab" data-tab="progress"><i class="ic i-chart"></i>Прогресс</div>
     <div class="tab" data-tab="vocab"><i class="ic i-lib"></i>Словарь</div>
     <div class="tab" data-tab="settings"><i class="ic i-user"></i>Профиль</div>
+  </div>
+
+  <!-- TUTORIAL -->
+  <div class="tut" id="tut">
+    <span class="skip" id="tutSkip">Пропустить</span>
+    <div class="art" id="tutArt"></div>
+    <div id="tutTxt"></div>
+    <div class="dots" id="tutDots"></div>
+    <div class="btn" id="tutNext"></div>
   </div>
 </div>
 
@@ -455,37 +519,163 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const leo = (size, e='e-open', m='m-smile', extra=[]) =>
   `<svg class="leo" width="${size}" height="${size}" viewBox="0 0 200 200"><use href="#leo-base"/><use href="#${e}"/><use href="#${m}"/>${extra.map(x=>`<use href="#${x}"/>`).join('')}</svg>`;
 const plural = (n, a, b, c) => { const m10=n%10, m100=n%100; return m10==1&&m100!=11?a : m10>=2&&m10<=4&&(m100<10||m100>=20)?b : c; };
+const pick1 = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 
-/* ---------- state ---------- */
-const S = { level:'B2', toC1:3, limit:28, hist:[1,1,0,1,1,1,0,1], total:142, right:111,
-  goal:20, goals:[10,20,30,50], lang:0, langs:['Русский','English','Кыргызча','Қазақша'],
-  accent:'US', remind:true, dark:false, hints:true };
+/* ================= PROGRAM: своя программа для каждого уровня ================= */
 const LEVELS = ['A1','A2','B1','B2','C1','C2'];
-const LVNAME = {B2:'B2 · Upper-Int.', C1:'C1 · Advanced'};
-const IMGS = ['suitcase','travel','books','coffee','target','talk','brain'];
-let WORDS = [
-  {w:'itinerary', t:'маршрут поездки', s:0, img:'suitcase'},
-  {w:'layover', t:'пересадка', s:0, img:'travel'},
-  {w:'to figure out', t:'разобраться', s:1, img:'books'},
-  {w:'to afford', t:'позволить себе', s:1, img:'coffee'},
-  {w:'eventually', t:'в конце концов', s:2, img:'target'},
-  {w:'to book', t:'бронировать', s:0, img:'suitcase'},
-  {w:'sightseeing', t:'осмотр достопримечательностей', s:1, img:'talk'},
-  {w:'to postpone', t:'откладывать', s:2, img:'brain'},
-];
-const TAGS = [['new','новое'],['learn','учу'],['done','знаю']];
-const QUIZ = [
-  {q:'She ___ here since 2019.', o:['has lived','lives','lived','is living'], a:0, img:'books.jpg', why:'С <b>since</b> и <b>for</b> нужен Present Perfect: has + V3.'},
-  {q:'If I ___ about the traffic, I would have taken another route.', o:['had known','would know','knew','have known'], a:0, img:'travel.jpg', why:'Third conditional: If + had + V3 → would have + V3.'},
-  {q:'I\'m really looking forward to ___ you.', o:['see','seeing','saw','be seen'], a:1, img:'talk.jpg', why:'После <b>look forward to</b> ставим глагол с -ing.'},
-  {q:'We need to ___ a hotel before the trip.', o:['booking','books','book','booked'], a:2, img:'suitcase.jpg', why:'После <b>need to</b> ставим инфинитив без to: book.'},
-  {q:'By the time we arrived, the plane ___.', o:['has left','had left','left','leaves'], a:1, img:'target.jpg', why:'Действие до другого в прошлом → Past Perfect: had left.'},
-];
+const LVNAME = {A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper-Intermediate',C1:'Advanced',C2:'Proficiency'};
+const LVDESC = {
+  A1:'Начнём с основ: to be, простые фразы, знакомство и еда.',
+  A2:'Прошлое время, сравнения и планы — говоришь о жизни простыми фразами.',
+  B1:'Опыт, условия и советы — уверенно общаешься на бытовые темы.',
+  B2:'Путешествия, условные предложения и пассив — свободно обсуждаешь сложные темы.',
+  C1:'Инверсия, сожаления и связки — звучишь как носитель в споре и на работе.',
+  C2:'Идиомы, нюансы и стиль — оттачиваем английский до блеска.',
+};
+const PROGRAM = {
+ A1:{ chat:{topic:'знакомство', open:"Hi! I'm Leo 🐆 What's your name? Where are you from?"},
+  units:[
+   {title:'Hello!', topic:'Знакомство', img:'talk', gram:'to be', rule:'Глагол <b>to be</b>: I <b>am</b>, you/we/they <b>are</b>, he/she/it <b>is</b>.', ex:['I am Samir. I am a student.','Я Самир. Я студент.'], words:[['hello','привет'],['name','имя'],['friend','друг']]},
+   {title:'My day', topic:'Распорядок дня', img:'coffee', gram:'Present Simple', rule:'<b>Present Simple</b> — привычки и факты. С he/she/it добавляем <b>-s</b>: she work<b>s</b>.', ex:['She drinks coffee every morning.','Она пьёт кофе каждое утро.'], words:[['breakfast','завтрак'],['to wake up','просыпаться'],['every day','каждый день']]},
+   {title:'Food & drinks', topic:'Еда', img:'coffee', gram:'a / an', rule:'<b>a</b> — перед согласным звуком, <b>an</b> — перед гласным: a banana, an apple.', ex:['I want an apple and a sandwich.','Я хочу яблоко и сэндвич.'], words:[['apple','яблоко'],['water','вода'],['hungry','голодный']]},
+  ],
+  quiz:[
+   {q:'I ___ a student.', o:['am','is','are','be'], a:0, why:'С <b>I</b> всегда <b>am</b>.'},
+   {q:'She ___ coffee every day.', o:['drink','drinks','drinking','is drink'], a:1, why:'He/she/it + глагол с <b>-s</b>.'},
+   {q:'This is ___ apple.', o:['a','an','the','—'], a:1, why:'Перед гласным звуком — <b>an</b>.'},
+   {q:'They ___ my friends.', o:['is','am','are','be'], a:2, why:'С <b>they</b> — <b>are</b>.'},
+   {q:'___ you like tea?', o:['Does','Do','Are','Is'], a:1, why:'Вопрос с you в Present Simple начинаем с <b>Do</b>.'},
+  ]},
+ A2:{ chat:{topic:'выходные', open:"Hey! 🐆 What did you do last weekend? Tell me everything!"},
+  units:[
+   {title:'Last weekend', topic:'Прошлое', img:'travel', gram:'Past Simple', rule:'<b>Past Simple</b> — завершённое действие в прошлом: work<b>ed</b>, но go → <b>went</b>.', ex:['I went to the park yesterday.','Вчера я ходил в парк.'], words:[['yesterday','вчера'],['weekend','выходные'],['to visit','навещать']]},
+   {title:'Shopping', topic:'Покупки', img:'suitcase', gram:'Сравнения', rule:'Короткие слова: cheap → <b>cheaper</b>; длинные: <b>more</b> expensive.', ex:['This bag is cheaper than that one.','Эта сумка дешевле, чем та.'], words:[['cheap','дешёвый'],['expensive','дорогой'],['receipt','чек']]},
+   {title:'Plans', topic:'Планы', img:'target', gram:'going to', rule:'<b>be going to</b> + глагол — то, что уже решили сделать.', ex:['We are going to visit grandma.','Мы собираемся навестить бабушку.'], words:[['tomorrow','завтра'],['to plan','планировать'],['holiday','отпуск']]},
+  ],
+  quiz:[
+   {q:'Yesterday I ___ to the cinema.', o:['go','went','gone','going'], a:1, why:'Go — неправильный глагол: Past Simple — <b>went</b>.'},
+   {q:'This phone is ___ than that one.', o:['cheap','cheaper','cheapest','more cheap'], a:1, why:'Сравниваем два предмета: <b>cheaper than</b>.'},
+   {q:'We ___ visit grandma tomorrow.', o:['are going to','going to','go to','will going'], a:0, why:'План: <b>am/is/are going to</b> + глагол.'},
+   {q:'Did you ___ the film?', o:['like','liked','likes','liking'], a:0, why:'После <b>did</b> глагол в начальной форме.'},
+   {q:'There ___ many people at the party.', o:['was','were','is','be'], a:1, why:'Many people — множественное число: <b>were</b>.'},
+  ]},
+ B1:{ chat:{topic:'опыт', open:"Hi there! 🐆 Have you ever done something really crazy? Tell me about it!"},
+  units:[
+   {title:'Experiences', topic:'Опыт', img:'travel', gram:'Present Perfect', rule:'<b>Have you ever…?</b> — опыт в жизни без точного времени. Have + V3.', ex:['Have you ever eaten sushi?','Ты когда-нибудь ел суши?'], words:[['ever','когда-либо'],['experience','опыт'],['to try','пробовать']]},
+   {title:'Work & study', topic:'Работа и учёба', img:'books', gram:'1st conditional', rule:'Реальное условие: <b>If + Present, will + глагол</b>.', ex:['If I pass the exam, I will celebrate.','Если сдам экзамен, буду праздновать.'], words:[['deadline','срок сдачи'],['to apply','подавать заявку'],['salary','зарплата']]},
+   {title:'Health', topic:'Здоровье', img:'coffee', gram:'should / must', rule:'<b>should</b> — совет, <b>must</b> — сильная необходимость. После них без to.', ex:['You should drink more water.','Тебе стоит пить больше воды.'], words:[['headache','головная боль'],['to rest','отдыхать'],['healthy','здоровый']]},
+  ],
+  quiz:[
+   {q:'Have you ever ___ sushi?', o:['eat','ate','eaten','eating'], a:2, why:'Present Perfect: have + V3 — <b>eaten</b>.'},
+   {q:'If it rains, we ___ at home.', o:['stay','will stay','would stay','stayed'], a:1, why:'1st conditional: If + Present → <b>will</b> + глагол.'},
+   {q:'You ___ see a doctor.', o:['should','should to','must to','ought'], a:0, why:'После <b>should</b> — глагол без to.'},
+   {q:'I ___ here for three years.', o:['live','have lived','am living','lived'], a:1, why:'С <b>for</b> до настоящего момента — Present Perfect.'},
+   {q:'She is interested ___ music.', o:['on','at','in','about'], a:2, why:'Устойчиво: interested <b>in</b>.'},
+  ]},
+ B2:{ chat:{topic:'путешествия', open:"Hi Samir! 🐆 Let’s talk about <b>travel</b>. What’s the most interesting place you have ever visited?"},
+  units:[
+   {title:'Travel plans', topic:'Travel', img:'suitcase', gram:'Present Perfect', rule:'Present Perfect: когда важен <b>результат</b> к настоящему моменту, а не точное время.', ex:['I have visited Paris twice.','Я был в Париже дважды.'], words:[['itinerary','маршрут поездки'],['layover','пересадка'],['to book','бронировать']]},
+   {title:'What if…', topic:'Сожаления', img:'travel', gram:'3rd conditional', rule:'Нереальное прошлое: <b>If + had V3, would have V3</b>.', ex:['If I had known, I would have helped.','Если бы я знал, я бы помог.'], words:[['to regret','сожалеть'],['outcome','результат'],['to avoid','избегать']]},
+   {title:'In the news', topic:'Новости', img:'books', gram:'Passive voice', rule:'Пассив — важно действие, а не кто сделал: <b>be + V3</b>.', ex:['The bridge was built in 1990.','Мост был построен в 1990 году.'], words:[['to announce','объявлять'],['headline','заголовок'],['eventually','в конце концов']]},
+  ],
+  quiz:[
+   {q:'She ___ here since 2019.', o:['has lived','lives','lived','is living'], a:0, why:'С <b>since</b> и <b>for</b> нужен Present Perfect.'},
+   {q:'If I ___ about the traffic, I would have taken another route.', o:['had known','would know','knew','have known'], a:0, why:'Third conditional: If + had + V3 → would have + V3.'},
+   {q:'I\'m really looking forward to ___ you.', o:['see','seeing','saw','be seen'], a:1, why:'После <b>look forward to</b> — глагол с -ing.'},
+   {q:'The bridge ___ in 1990.', o:['built','was built','has built','is building'], a:1, why:'Пассив в прошлом: <b>was + V3</b>.'},
+   {q:'By the time we arrived, the plane ___.', o:['has left','had left','left','leaves'], a:1, why:'Действие до другого в прошлом → <b>had left</b>.'},
+  ]},
+ C1:{ chat:{topic:'дебаты', open:"Hello! 🐆 Let’s debate: should remote work become the norm? Convince me!"},
+  units:[
+   {title:'Never have I…', topic:'Дебаты', img:'talk', gram:'Инверсия', rule:'Для эмфазы: <b>Never / Hardly / Rarely + вспомогательный + подлежащее</b>.', ex:['Never have I seen such a view.','Никогда я не видел такого вида.'], words:[['to argue','утверждать'],['compelling','убедительный'],['whereas','тогда как']]},
+   {title:'Regrets', topic:'Сожаления', img:'brain', gram:'wish / if only', rule:'Сожаление о прошлом: <b>I wish + had V3</b>.', ex:['I wish I had studied harder.','Жаль, что я не учился усерднее.'], words:[['hindsight','взгляд в прошлое'],['to dwell on','зацикливаться'],['missed chance','упущенный шанс']]},
+   {title:'Business English', topic:'Работа', img:'books', gram:'Связки', rule:'<b>despite + сущ.</b>, <b>although + предложение</b>, <b>nevertheless</b> — в начале.', ex:['Despite the rain, we went hiking.','Несмотря на дождь, мы пошли в поход.'], words:[['nevertheless','тем не менее'],['stakeholder','заинтересованная сторона'],['to leverage','использовать']]},
+  ],
+  quiz:[
+   {q:'Never ___ such a beautiful view.', o:['I have seen','have I seen','I saw','did I saw'], a:1, why:'Инверсия после <b>Never</b>: have I seen.'},
+   {q:'I wish I ___ harder at school.', o:['studied','had studied','would study','study'], a:1, why:'Сожаление о прошлом: wish + <b>had V3</b>.'},
+   {q:'___ the rain, we went hiking.', o:['Despite','Although','However','Even'], a:0, why:'<b>Despite</b> + существительное.'},
+   {q:'Hardly ___ arrived when it started to rain.', o:['had we','we had','did we','we have'], a:0, why:'Hardly … when — инверсия: <b>had we</b>.'},
+   {q:'She is said ___ very rich.', o:['to be','being','be','that she is'], a:0, why:'Конструкция: is said <b>to be</b>.'},
+  ]},
+ C2:{ chat:{topic:'нюансы', open:"Greetings! 🐆 What’s an idiom in your language that has no English equivalent?"},
+  units:[
+   {title:'Idioms', topic:'Идиомы', img:'coffee', gram:'Идиомы', rule:'Идиомы не переводятся дословно: <b>not my cup of tea</b> — «не моё».', ex:['Opera is not my cup of tea.','Опера — это не моё.'], words:[['a blessing in disguise','нет худа без добра'],['to cut corners','халтурить'],['the last straw','последняя капля']]},
+   {title:'Subtle grammar', topic:'Нюансы', img:'brain', gram:'Subjunctive', rule:'После insist/demand/suggest — <b>глагол без окончаний</b>: that he <b>be</b>.', ex:['I insist that he be on time.','Я настаиваю, чтобы он был вовремя.'], words:[['to insist','настаивать'],['imperative','крайне важный'],['to stipulate','оговаривать']]},
+   {title:'Style', topic:'Стиль', img:'talk', gram:'Cleft sentences', rule:'Выделение: <b>What I need is…</b>, <b>It was … who…</b>', ex:['What I need is a long holiday.','Что мне нужно, так это долгий отпуск.'], words:[['nuance','нюанс'],['eloquent','красноречивый'],['understatement','преуменьшение']]},
+  ],
+  quiz:[
+   {q:'It\'s high time we ___.', o:['leave','left','will leave','leaving'], a:1, why:'После <b>it\'s high time</b> — Past Simple.'},
+   {q:'I insist that he ___ on time.', o:['is','be','was','will be'], a:1, why:'Subjunctive: insist that he <b>be</b>.'},
+   {q:'___ I need is a holiday.', o:['That','What','Which','It'], a:1, why:'Cleft sentence: <b>What</b> I need is…'},
+   {q:'Opera is not my cup of ___.', o:['coffee','tea','cake','water'], a:1, why:'Идиома: <b>not my cup of tea</b>.'},
+   {q:'You ___ have bought milk — we already had some.', o:["needn't",'mustn\'t',"can't",'shouldn\'t'], a:0, why:'<b>needn\'t have</b> — сделал, но было не нужно.'},
+  ]},
+};
 
-/* ---------- navigation ---------- */
+/* ================= XP: прокачка на +200% (×3) ================= */
+const XP_BASE = 10, BOOST = 3, XP_LEVEL = 300;   // 10 XP × 3 = 30 XP за ответ → новый уровень за 10 верных ответов вместо 30
+const XP_ANSWER = XP_BASE * BOOST;
+
+/* ================= state (сохраняется в браузере) ================= */
+const DEFAULT = { onboarded:false, placed:false, level:'A1', xp:0, unit:0, limit:40, hist:[], total:0, right:0,
+  goal:20, lang:0, accent:'US', voiceName:'', voiceOn:true, remind:true, dark:false, hints:true, words:[] };
+let S = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem('es-state') || '{}'));
+const save = () => localStorage.setItem('es-state', JSON.stringify(S));
+const GOALS = [10,20,30,50], LANGS = ['Русский','English','Кыргызча','Қазақша'];
+const TAGS = [['new','новое'],['learn','учу'],['done','знаю']];
+const P = () => PROGRAM[S.level];
+const nextLv = () => LEVELS[LEVELS.indexOf(S.level)+1];
+document.body.classList.toggle('dark', S.dark); document.body.classList.toggle('noleo', !S.hints);
+
+/* ================= голос: мягкий и живой ================= */
+const SOFT = ['Samantha','Ava','Allison','Susan','Serena','Kate','Martha','Aria','Jenny','Libby','Sonia','Zira','Karen','Moira','Tessa','Emma','Natasha','Female'];
+const NOVELTY = ['Albert','Bad News','Bahh','Bells','Boing','Bubbles','Cellos','Good News','Jester','Organ','Superstar','Trinoids','Whisper','Wobble','Zarvox','Fred','Junior','Ralph','Kathy','Rocko','Grandma','Grandpa','Eddy','Flo','Reed','Sandy','Shelley'];
+let VOICES = [];
+function voiceScore(v) {
+  let s = 0; const n = v.name;
+  if (/natural|neural|online/i.test(n)) s += 6;
+  if (/premium|enhanced|siri/i.test(n)) s += 5;
+  if (/google/i.test(n)) s += 2;
+  if (SOFT.some(x => n.includes(x))) s += 3;
+  if (NOVELTY.some(x => n.startsWith(x))) s -= 30;
+  const want = S.accent === 'UK' ? /en[-_]GB/i : /en[-_]US/i;
+  if (want.test(v.lang)) s += 4;
+  return s;
+}
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  VOICES = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang))
+    .map(v => [voiceScore(v), v]).filter(x => x[0] > -10).sort((a,b) => b[0]-a[0]).map(x => x[1]);
+}
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (cur === 'settings') RENDER.settings(); }; }
+const curVoice = () => VOICES.find(v => v.name === S.voiceName) || VOICES[0];
+const shortName = v => v ? v.name.replace(/^(Microsoft|Google)\s+/,'').split(/[(\-–]/)[0].trim() : 'Авто';
+/* мягко: чуть медленнее, тёплый тон; живо: фраза за фразой, лёгкие вариации высоты и темпа, паузы */
+function say(text, mood = 'calm', force = false) {
+  if (!('speechSynthesis' in window)) return toast('Озвучка недоступна в этом браузере');
+  if (!force && !S.voiceOn) return;
+  speechSynthesis.cancel();
+  const parts = text.replace(/<[^>]+>/g,'').match(/[^.!?…]+[.!?…]*/g) || [text];
+  const base = { calm:[0.92,1.08], happy:[0.98,1.18], soft:[0.86,1.0], excited:[1.02,1.25] }[mood] || [0.92,1.08];
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p.trim());
+    const v = curVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = S.accent === 'UK' ? 'en-GB' : 'en-US';
+    u.rate = base[0] + (Math.random()*0.06 - 0.03) - (i === parts.length-1 ? 0.03 : 0);
+    u.pitch = base[1] + (Math.random()*0.08 - 0.04) + (/[!?]$/.test(p.trim()) ? 0.06 : 0);
+    u.volume = 0.9;
+    speechSynthesis.speak(u);
+  });
+}
+const PRAISE = ['Nice one!','Great job!','You got it!','Awesome!','Perfect!','Well done!'];
+const COMFORT = ['Almost!','Good try.','Not quite, but close.','Hmm, let’s look again.'];
+
+/* ================= navigation ================= */
 const SCR = {
-  auth:{t:'EnglishSam', l:'close'}, home:{t:'EnglishSam', l:'close', tab:'home'},
-  lesson:{t:'Урок дня', l:'back', tab:'lesson'}, quiz:{t:'', l:'quitx'}, result:{t:'Итог', l:'close'},
+  auth:{t:'EnglishSam', l:'close'}, placeIntro:{t:'Тест уровня', l:'none'}, placeResult:{t:'Твой уровень', l:'none'},
+  home:{t:'EnglishSam', l:'close', tab:'home'}, lessons:{t:'Программа', l:'close', tab:'lessons'},
+  lesson:{t:'Урок', l:'back'}, quiz:{t:'', l:'quitx'}, result:{t:'Итог', l:'close'},
   chat:{t:'Разговор с Лео', l:'back'}, progress:{t:'Прогресс', l:'close', tab:'progress'},
   vocab:{t:'Мои слова', l:'close', tab:'vocab'}, settings:{t:'Настройки', l:'close', tab:'settings'},
   mascot:{t:'Знакомься: Лео 🐆', l:'back'},
@@ -497,212 +687,366 @@ function go(id, {push=true, back=false} = {}) {
   const el = $('#scr-'+id); el.classList.add('on'); if (back) el.classList.add('back'); el.scrollTop = 0;
   cur = id; const c = SCR[id];
   $('#tbT').textContent = c.t;
-  $('#tbL').innerHTML = c.l==='back' ? '<i class="ic i-back"></i>Назад' : c.l==='quitx' ? '<i class="ic i-x"></i>' : '<i class="ic i-x"></i>Закрыть';
-  $('#tbR').innerHTML = id==='quiz' ? `<span class="pill" style="background:var(--soft)">${S.level}</span>` : '<i class="ic i-more"></i>';
+  $('#tbL').innerHTML = c.l==='back' ? '<i class="ic i-back"></i>Назад' : c.l==='quitx' ? '<i class="ic i-x"></i>' : c.l==='none' ? '' : '<i class="ic i-x"></i>Закрыть';
+  $('#tbR').innerHTML = id==='quiz' ? `<span class="pill" style="background:var(--soft)">${quizMode==='place'?'Тест':S.level}</span>` : '<i class="ic i-more"></i>';
   $('#tabbar').classList.toggle('hide', !c.tab);
   $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === c.tab));
   (RENDER[id] || (()=>{}))();
 }
-function back() { const p = stack.pop(); if (p) go(p, {push:false, back:true}); else go('home', {push:false, back:true}); }
+const home = (back=true) => { stack = []; go('home', {push:false, back}); };
+function back() { const p = stack.pop(); go(p || 'home', {push:false, back:true}); }
 $('#tbL').onclick = () => {
   const l = SCR[cur].l;
   if (l === 'back') back();
-  else if (l === 'quitx') { toast('Тест прерван'); stack = []; go('home', {push:false, back:true}); }
-  else if (cur === 'result') { stack = []; go('home', {push:false, back:true}); }
-  else toast('В Telegram это закроет мини-приложение');
+  else if (l === 'quitx') { if (quizMode === 'place') { go('placeIntro', {push:false, back:true}); toast('Тест прерван'); } else { toast('Тест прерван'); home(); } }
+  else if (cur === 'result') home();
+  else if (l === 'close') toast('В Telegram это закроет мини-приложение');
 };
 $('#tbR').onclick = () => { if (cur !== 'quiz') toast('Меню бота: /help, /level, /reset'); };
 $$('.tab').forEach(t => t.onclick = () => { stack = []; go(t.dataset.tab, {push:false}); });
 
-let tt; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1800); }
+let tt; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2000); }
 
-function say(text) {
-  if (!('speechSynthesis' in window)) return toast('Озвучка недоступна в этом браузере');
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text);
-  u.lang = S.accent === 'UK' ? 'en-GB' : 'en-US'; u.rate = .9; speechSynthesis.speak(u);
-}
-
-/* global click delegation */
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
-  const q = e.target.closest('[data-quiz]'); if (q) return startQuiz();
-  const s = e.target.closest('[data-say]'); if (s) return say(s.dataset.say);
+  const q = e.target.closest('[data-quiz]'); if (q) return startQuiz('level');
+  const s = e.target.closest('[data-say]'); if (s) return say(s.dataset.say, 'calm', true);
   const t = e.target.closest('[data-toast]'); if (t) return toast(t.dataset.toast);
 });
 
-/* ---------- auth ---------- */
+/* ================= auth → tutorial → placement ================= */
 $('#authLeo').innerHTML = leo(150, 'e-happy', 'm-open', ['leo-spark']);
-$('#tgLogin').onclick = () => { toast('Вход через Telegram…'); setTimeout(() => { stack = []; go('home', {push:false}); }, 700); };
+function afterLogin() {
+  if (!S.onboarded) return openTut(true);
+  if (!S.placed) return go('placeIntro', {push:false});
+  home(false);
+}
+$('#tgLogin').onclick = () => { toast('Вход через Telegram…'); setTimeout(afterLogin, 600); };
 $('#eye').onclick = e => { e.preventDefault(); const p = $('#pass'); p.type = p.type === 'password' ? 'text' : 'password'; };
 $('#mailLogin').onclick = () => {
   const m = $('#mail').value.trim(), p = $('#pass').value;
   const bad = f => { f.classList.remove('err'); void f.offsetWidth; f.classList.add('err'); };
   if (!/^\S+@\S+\.\S+$/.test(m)) { bad($('#fMail')); return toast('Проверь email'); }
   if (p.length < 4) { bad($('#fPass')); return toast('Пароль: минимум 4 символа'); }
-  stack = []; go('home', {push:false});
+  afterLogin();
 };
 $('#logout').onclick = () => { stack = []; $('#pass').value = ''; go('auth', {push:false, back:true}); toast('Ты вышел из аккаунта'); };
 
-/* ---------- renderers ---------- */
+/* ================= tutorial ================= */
+const TUT = [
+  {art:()=>leo(190,'e-happy','m-open',['leo-spark']), h:'Привет, я <span>Лео</span>!', p:'Я помогу тебе заговорить по-английски. Давай за минуту покажу, как тут всё устроено.', say:"Hi! I'm Leo. Let me show you around!"},
+  {art:()=>`<div style="position:relative"><div class="bubbleic"><i class="ic i-book"></i></div><div class="mini">${leo(70)}</div></div>`, h:'Программа <span>под тебя</span>', p:'Для каждого уровня — своя программа: правило, новые слова и упражнение. Один урок — 5–7 минут.'},
+  {art:()=>`<div style="position:relative"><div class="bubbleic"><i class="ic i-msg"></i></div><div class="mini">${leo(70,'e-happy','m-open')}</div></div>`, h:'Болтай со <span>мной</span>', p:'Пиши мне по-английски — я исправлю ошибки, подскажу слова и отвечу голосом. 40 сообщений в день.'},
+  {art:()=>`<div style="position:relative"><div class="bubbleic"><i class="ic i-lib"></i></div><div class="mini">${leo(70,'e-think','m-hmm')}</div></div>`, h:'Слова не <span>забудутся</span>', p:'Новые слова из уроков попадают в словарь. Повторяй их, и они переедут в «знаю».'},
+  {art:()=>`<div style="position:relative"><div class="bubbleic" style="background:#0F2A2E;color:var(--sun)"><i class="ic i-trophy"></i></div><div class="mini">${leo(70,'e-happy','m-smile',['leo-cap'])}</div></div>`, h:'Расти в <span>3 раза быстрее</span> ⚡', p:`Каждый верный ответ — <b>+${XP_ANSWER} XP</b> (буст ×3). ${XP_LEVEL} XP — и ты на новом уровне!`},
+  {art:()=>leo(190,'e-open','m-smile'), h:'Сначала узнаем <span>твой уровень</span>', p:'Короткий тест из 7 вопросов, чтобы я подобрал программу именно для тебя.'},
+];
+let ti = 0, tutFirst = false;
+function openTut(first) { tutFirst = first; ti = 0; $('#tut').classList.add('on'); renderTut(); }
+function closeTut() {
+  $('#tut').classList.remove('on'); S.onboarded = true; save();
+  if (tutFirst && !S.placed) go('placeIntro', {push:false});
+}
+function renderTut() {
+  const t = TUT[ti], last = ti === TUT.length-1;
+  $('#tutArt').innerHTML = `<div class="slide" style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%">${t.art()}</div>`;
+  $('#tutTxt').innerHTML = `<div class="slide"><h2>${t.h}</h2><p>${t.p}</p></div>`;
+  $('#tutDots').innerHTML = TUT.map((_,i) => `<i class="${i===ti?'on':''}"></i>`).join('');
+  $('#tutNext').innerHTML = last ? (tutFirst && !S.placed ? 'Определить мой уровень <i class="ic i-arrow"></i>' : 'Понятно!') : 'Дальше <i class="ic i-arrow"></i>';
+  $('#tutSkip').style.visibility = last ? 'hidden' : 'visible';
+  if (t.say) say(t.say, 'happy');
+}
+$('#tutNext').onclick = () => { if (ti < TUT.length-1) { ti++; renderTut(); } else closeTut(); };
+$('#tutSkip').onclick = () => { ti = TUT.length-1; renderTut(); };
+$('#tutRow').onclick = () => openTut(false);
+
+/* ================= placement test (adaptive) ================= */
+$('#placeStart').onclick = () => startQuiz('place');
+$('#placeSkip').onclick = () => finishPlacement('A1');
+$('#retest').onclick = () => go('placeIntro');
+let place = null;
+function finishPlacement(lv) {
+  const changed = S.level !== lv || !S.placed;
+  S.level = lv; S.placed = true; if (changed) { S.xp = 0; S.unit = 0; } save(); resetChat();
+  stack = []; go('placeResult', {push:false});
+  say(`Your level is ${lv}. ${LVNAME[lv]}! Let's go!`, 'excited');
+}
+
+/* ================= renderers ================= */
 const RENDER = {
+  placeIntro() { $('#piLeo').innerHTML = leo(130, 'e-open', 'm-smile'); },
+  placeResult() {
+    const lv = S.level;
+    $('#scr-placeResult').innerHTML = `<div class="res">
+      <div class="bounce" style="display:inline-block">${leo(120,'e-happy','m-open',['leo-spark'])}</div>
+      <p class="muted" style="font-weight:700">Твой уровень</p>
+      <div class="lvbig">${lv}</div>
+      <h2 style="font-size:20px">${LVNAME[lv]}</h2>
+      <p class="muted" style="font-size:14px;line-height:1.5;margin-bottom:16px">${LVDESC[lv]}</p>
+      <div style="text-align:left"><div class="grp">Твоя программа ${lv}</div>
+      ${PROGRAM[lv].units.map((u,i) => `<div class="unit ${i===0?'now':'lock'}"><img src="img/${u.img}.jpg" alt=""><div class="tx"><b>${u.title}</b><span>${u.gram} · ${u.topic}</span></div><span class="st"><i class="ic ${i===0?'i-arrow':'i-lock'}"></i></span></div>`).join('')}</div>
+      <div class="btn" id="prGo" style="margin-top:6px">Начать обучение <i class="ic i-arrow"></i></div></div>`;
+    $('#prGo').onclick = () => home(false);
+  },
   home() {
     $('#heroLeo').innerHTML = leo(96);
     const hl = $('#heroLeo svg'); Object.assign(hl.style, {position:'absolute', right:'6px', top:'4px', zIndex:1, filter:'drop-shadow(0 6px 10px rgba(0,0,0,.3))'});
     hl.onclick = () => go('mascot');
-    $('#heroTxt').textContent = S.level === 'C1' ? 'Уровень C1 · Advanced 🎉' :
-      `Уровень B2 · до C1 осталось ${S.toC1} ${plural(S.toC1,'верный ответ','верных ответа','верных ответов')}`;
-    $('#heroBar').style.width = S.level === 'C1' ? '100%' : (62 + (3 - S.toC1) * 12) + '%';
+    const n = nextLv();
+    $('#heroTxt').textContent = n ? `Уровень ${S.level} · до ${n} осталось ${XP_LEVEL - S.xp} XP` : 'Уровень C2 · максимум 🏆';
+    $('#heroBar').style.width = (n ? S.xp / XP_LEVEL * 100 : 100) + '%';
     $('#ring').style.background = `conic-gradient(var(--coral) 0 ${S.limit/40*100}%,var(--line) ${S.limit/40*100}%)`;
     $('#ring').style.setProperty('--n', `"${S.limit}"`);
     $('#limitTxt').textContent = `Сегодня осталось ${S.limit} из 40`;
-    const rv = WORDS.filter(w => w.s < 2).length;
-    $('#reviewTxt').textContent = `${rv} ${plural(rv,'слово ждёт','слова ждут','слов ждут')}`;
+    const u = P().units[Math.min(S.unit, 2)];
+    $('#tLessonSub').textContent = S.unit > 2 ? 'Все уроки пройдены ✓' : u.gram;
+    $('#tLessonImg').src = `img/${u.img}.jpg`;
+    $('#tChatSub').textContent = `Тема: ${P().chat.topic}`;
+    $('#tQuizSub').textContent = `Уровень ${S.level} · +${XP_ANSWER} XP`;
+    const rv = S.words.filter(w => w.s < 2).length;
+    $('#reviewTxt').textContent = rv ? `${rv} ${plural(rv,'слово ждёт','слова ждут','слов ждут')}` : 'Пока нет слов';
+  },
+  lessons() {
+    const units = P().units;
+    $('#scr-lessons').innerHTML = `
+      <div class="lvhead"><div class="lvb">${S.level}</div><div><b class="h">${LVNAME[S.level]}</b><div class="muted">${Math.min(S.unit,3)} из 3 уроков · ${LVDESC[S.level].split('—')[0]}</div></div></div>
+      ${units.map((u,i) => { const st = i < S.unit ? 'done' : i === S.unit ? 'now' : 'lock';
+        return `<div class="unit ${st}" data-u="${i}"><img src="img/${u.img}.jpg" alt=""><div class="tx"><b>${i+1}. ${u.title}</b><span>${u.gram} · ${u.topic} · 3 слова</span></div><span class="st"><i class="ic ${st==='done'?'i-check':st==='now'?'i-arrow':'i-lock'}"></i></span></div>`; }).join('')}
+      <div class="grp" style="margin-top:16px">Другие уровни</div>
+      <div class="chips" style="flex-wrap:wrap">${LEVELS.map(l => `<span class="chip ${l===S.level?'on':''}" data-lv="${l}">${l}</span>`).join('')}</div>
+      <p class="muted" id="lvPeek" style="line-height:1.5">Нажми на уровень, чтобы посмотреть его программу.</p>`;
+    $$('#scr-lessons .unit').forEach(el => el.onclick = () => {
+      const i = +el.dataset.u; if (i > S.unit) return toast('Сначала пройди предыдущий урок 🔒');
+      openLesson(i);
+    });
+    $$('#scr-lessons [data-lv]').forEach(c => c.onclick = () => {
+      const l = c.dataset.lv; $$('#scr-lessons [data-lv]').forEach(x => x.classList.toggle('on', x === c));
+      $('#lvPeek').innerHTML = `<b>${l} · ${LVNAME[l]}:</b> ${PROGRAM[l].units.map(u => u.gram).join(' → ')}. ${l===S.level?'':'Откроется, когда дойдёшь до этого уровня.'}`;
+    });
   },
   progress() {
-    const lv = LEVELS.indexOf(S.level);
-    $('#badgeLeo').innerHTML = leo(54, 'e-happy', 'm-smile', ['leo-cap']);
-    $('#badgeLeo svg').style.flex = 'none';
-    $('#badgeT').textContent = S.level === 'C1' ? 'Ты на уровне C1! 🎉' : `Ещё ${S.toC1} ${plural(S.toC1,'верный ответ','верных ответа','верных ответов')}, и будет C1!`;
+    const lv = LEVELS.indexOf(S.level), n = nextLv();
+    $('#badgeLeo').innerHTML = leo(54, 'e-happy', 'm-smile', ['leo-cap']); $('#badgeLeo svg').style.flex = 'none';
+    const need = Math.ceil((XP_LEVEL - S.xp) / XP_ANSWER);
+    $('#badgeT').textContent = n ? `Ещё ${need} ${plural(need,'верный ответ','верных ответа','верных ответов')} — и будет ${n}!` : 'Ты на вершине: C2 🏆';
     const last = S.hist.slice(-8), ok = last.filter(Boolean).length;
-    $('#badgeS').textContent = `${ok} из 8 последних ответов верные`;
-    $('#lvlPill').textContent = LVNAME[S.level];
+    $('#badgeS').textContent = `⚡ Буст ×3: +${XP_ANSWER} XP за ответ вместо ${XP_BASE}`;
+    $('#lvlPill').textContent = `${S.level} · ${LVNAME[S.level]}`;
     const hs = [30,45,60,80,96,110];
     $('#lvls').innerHTML = LEVELS.map((l,i) => `<div class="lv ${i<lv?'done':i===lv?'cur':''}"><i style="height:${hs[i]}px"></i>${l}</div>`).join('');
-    $('#ans').innerHTML = last.map(a => `<span class="${a?'a1':'a0'}"><i class="ic ${a?'i-check':'i-x'}"></i></span>`).join('');
+    $('#xpL').textContent = `${S.xp} / ${XP_LEVEL} XP`; $('#xpR').textContent = n ? `до ${n}` : 'максимум';
+    $('#xpBar').style.width = (n ? S.xp / XP_LEVEL * 100 : 100) + '%';
+    const pad = Array(8 - last.length).fill(null).concat(last);
+    $('#ans').innerHTML = pad.map(a => a === null ? '<span class="a-"></span>' : `<span class="${a?'a1':'a0'}"><i class="ic ${a?'i-check':'i-x'}"></i></span>`).join('');
     $('#stTotal').textContent = S.total;
-    $('#stAcc').textContent = Math.round(S.right / S.total * 100) + '%';
-    $('#stWords').textContent = 78 + WORDS.length;
+    $('#stAcc').textContent = S.total ? Math.round(S.right / S.total * 100) + '%' : '—';
+    $('#stWords').textContent = S.words.length;
   },
   vocab() { renderWords(); },
   settings() {
     $('#profSub').textContent = `@samir · ${S.level} · с декабря 2026`;
     $('#goalV').textContent = `${S.goal} ответов`;
-    $('#langV').textContent = S.langs[S.lang];
+    $('#langV').textContent = LANGS[S.lang];
+    $('#voiceV').textContent = shortName(curVoice());
     $('#hintsIc').innerHTML = `<svg width="26" height="26" viewBox="0 0 200 200"><use href="#leo-base"/><use href="#e-open"/><use href="#m-smile"/></svg>`;
-    ['remind','dark','hints'].forEach(k => $('#sw-'+k).classList.toggle('on', S[k]));
+    ['remind','dark','hints','voiceOn'].forEach(k => $('#sw-'+k).classList.toggle('on', S[k]));
     $$('#accent span').forEach(s => s.classList.toggle('on', s.dataset.a === S.accent));
   },
   mascot() {
     const M = [
-      ['Привет!','вход, начало урока','e-happy','m-open',[], 'Привет! Готов к уроку?'],
-      ['Верно!','правильный ответ','e-happy','m-smile',['leo-spark'], 'Отлично! Так держать 💪'],
-      ['Хм…','ошибка, подсказка','e-think','m-hmm',[], 'Почти! Давай разберём ещё раз.'],
-      ['Новый уровень!','B2 → C1','e-happy','m-open',['leo-cap','leo-spark'], 'Ура, новый уровень! 🎓'],
+      ['Привет!','вход, начало урока','e-happy','m-open',[], "Hi there! Ready for today's lesson?", 'happy'],
+      ['Верно!','правильный ответ','e-happy','m-smile',['leo-spark'], 'Nice one! Keep it up!', 'happy'],
+      ['Хм…','ошибка, подсказка','e-think','m-hmm',[], "Almost! Let's look at it together.", 'soft'],
+      ['Новый уровень!','повышение уровня','e-happy','m-open',['leo-cap','leo-spark'], 'Wow! You reached a new level! I am so proud of you!', 'excited'],
     ];
     $('#bigLeo').innerHTML = leo(130);
     $('#moods').innerHTML = M.map((m,i) => `<div class="mood" data-i="${i}"><div style="display:flex;justify-content:center">${leo(84,m[2],m[3],m[4])}</div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
     $$('#moods .mood').forEach(el => el.onclick = () => {
       const m = M[el.dataset.i]; $('#bigLeo').innerHTML = leo(130, m[2], m[3], m[4]);
       $('#bigLeo').classList.remove('bounce'); void $('#bigLeo').offsetWidth; $('#bigLeo').classList.add('bounce');
-      $('#leoSays').textContent = '«' + m[5] + '»';
+      $('#leoSays').textContent = '«' + m[5] + '»'; say(m[5], m[6], true);
     });
   },
 };
 const ringStyle = document.createElement('style');
-ringStyle.textContent = '.limit .ring:after{content:var(--n,"28")}'; document.head.appendChild(ringStyle);
+ringStyle.textContent = '.limit .ring:after{content:var(--n,"40")}'; document.head.appendChild(ringStyle);
 
-/* ---------- vocab ---------- */
+/* ================= lesson ================= */
+let lessonIdx = 0;
+$('#tLesson').onclick = () => openLesson(Math.min(S.unit, 2));
+function openLesson(i) {
+  lessonIdx = i; const u = P().units[i];
+  u.words.forEach(([w,t]) => { if (!S.words.some(x => x.w === w)) S.words.unshift({w, t, s:0, img:u.img}); }); save();
+  go('lesson');
+  $('#tbT').textContent = `Урок ${i+1} · ${S.level}`;
+  $('#scr-lesson').innerHTML = `
+    <div class="cover"><img src="img/${u.img}.jpg" alt="">
+      <span class="pill"><i class="ic i-plane"></i>${u.topic}</span>
+      <div class="t"><b>${u.title}</b><span>${u.gram} · 3 новых слова · ~5 мин</span></div></div>
+    <div class="card"><div class="h">Правило</div>
+      <p style="font-size:14px;line-height:1.5;margin-top:6px;font-weight:500">${u.rule}</p>
+      <div class="ex" data-say="${u.ex[0]}" style="cursor:pointer">${u.ex[0]} 🔊<br><em>${u.ex[1]}</em></div></div>
+    <div class="card"><div class="h" style="margin-bottom:4px">Новые слова</div>
+      ${u.words.map(([w,t]) => `<div class="w"><div><b>${w}</b><div class="t">${t}</div></div><span class="snd" data-say="${w}"><i class="ic i-vol"></i></span></div>`).join('')}</div>
+    <div class="btn" id="lessonGo">Начать упражнение <i class="ic i-arrow"></i></div>`;
+  $('#lessonGo').onclick = () => startQuiz('lesson');
+}
+
+/* ================= vocab ================= */
 let filter = -1;
 function renderWords() {
-  const q = $('#q').value.trim().toLowerCase();
-  const cnt = s => WORDS.filter(w => w.s === s).length;
-  $('#chips').innerHTML = [[-1,`Все · ${WORDS.length}`],[0,`Новые · ${cnt(0)}`],[1,`Учу · ${cnt(1)}`],[2,`Знаю · ${cnt(2)}`]]
+  const q = $('#q').value.trim().toLowerCase(), W = S.words;
+  const cnt = s => W.filter(w => w.s === s).length;
+  $('#chips').innerHTML = [[-1,`Все · ${W.length}`],[0,`Новые · ${cnt(0)}`],[1,`Учу · ${cnt(1)}`],[2,`Знаю · ${cnt(2)}`]]
     .map(([v,l]) => `<span class="chip ${v===filter?'on':''}" data-f="${v}">${l}</span>`).join('');
   $$('#chips .chip').forEach(c => c.onclick = () => { filter = +c.dataset.f; renderWords(); });
-  const list = WORDS.filter(w => (filter < 0 || w.s === filter) && (w.w.includes(q) || w.t.includes(q)));
-  $('#words').innerHTML = list.length ? list.map(w => `<div class="vw" data-w="${w.w}"><img src="img/${w.img}.jpg" alt=""><div class="tx"><b>${w.w}</b><span class="t">${w.t}</span></div><span class="tag ${TAGS[w.s][0]}" data-tag="${w.w}">${TAGS[w.s][1]}</span></div>`).join('')
-    : '<div class="empty">Ничего не нашлось 🐆</div>';
+  const list = W.filter(w => (filter < 0 || w.s === filter) && (w.w.includes(q) || w.t.includes(q)));
+  $('#words').innerHTML = list.length ? list.map(w => `<div class="vw" data-w="${w.w}"><img src="img/${w.img}.jpg" alt=""><div class="tx"><b>${w.w}</b><span class="t">${w.t}</span></div><span class="tag ${TAGS[w.s][0]}">${TAGS[w.s][1]}</span></div>`).join('')
+    : `<div class="empty"><div style="display:flex;justify-content:center">${leo(80,'e-think','m-hmm')}</div>${W.length ? 'Ничего не нашлось' : 'Пока пусто — слова из уроков появятся здесь'}</div>`;
   $$('#words .vw').forEach(r => r.onclick = e => {
-    const w = WORDS.find(x => x.w === r.dataset.w);
-    if (e.target.closest('.tag')) { w.s = (w.s + 1) % 3; toast(`«${w.w}» → ${TAGS[w.s][1]}`); renderWords(); }
-    else say(w.w);
+    const w = W.find(x => x.w === r.dataset.w);
+    if (e.target.closest('.tag')) { w.s = (w.s + 1) % 3; save(); toast(`«${w.w}» → ${TAGS[w.s][1]}`); renderWords(); }
+    else say(w.w, 'calm', true);
   });
-  const rv = WORDS.filter(w => w.s < 2).length;
-  $('#repeatTxt').textContent = `Повторить ${rv} ${plural(rv,'слово','слова','слов')}`;
+  const rv = W.filter(w => w.s < 2).length;
+  $('#repeatTxt').textContent = rv ? `Повторить ${rv} ${plural(rv,'слово','слова','слов')}` : 'Тест по уровню';
 }
 $('#q').oninput = renderWords;
 
-/* ---------- settings ---------- */
-$('#goalRow').onclick = () => { S.goal = S.goals[(S.goals.indexOf(S.goal)+1) % S.goals.length]; RENDER.settings(); toast(`Цель: ${S.goal} ответов в день`); };
-$('#langRow').onclick = () => { S.lang = (S.lang+1) % S.langs.length; RENDER.settings(); };
+/* ================= settings ================= */
+$('#goalRow').onclick = () => { S.goal = GOALS[(GOALS.indexOf(S.goal)+1) % GOALS.length]; save(); RENDER.settings(); toast(`Цель: ${S.goal} ответов в день`); };
+$('#langRow').onclick = () => { S.lang = (S.lang+1) % LANGS.length; save(); RENDER.settings(); };
 $$('[data-sw]').forEach(r => r.onclick = () => {
-  const k = r.dataset.sw; S[k] = !S[k];
+  const k = r.dataset.sw; S[k] = !S[k]; save();
   if (k === 'dark') document.body.classList.toggle('dark', S.dark);
   if (k === 'hints') document.body.classList.toggle('noleo', !S.hints);
   if (k === 'remind') toast(S.remind ? 'Напомню в 19:00 ⏰' : 'Напоминания выключены');
+  if (k === 'voiceOn') { toast(S.voiceOn ? 'Лео снова говорит 🔊' : 'Лео молчит 🔇'); if (S.voiceOn) say('Yay, I can talk again!', 'happy'); }
   RENDER.settings();
 });
-$$('#accent span').forEach(s => s.onclick = e => { e.stopPropagation(); S.accent = s.dataset.a; RENDER.settings(); say('Hello! My name is Leo.'); });
+$$('#accent span').forEach(s => s.onclick = e => { e.stopPropagation(); S.accent = s.dataset.a; S.voiceName = ''; loadVoices(); save(); RENDER.settings(); say("Hello! I'm Leo. Nice to meet you!", 'happy', true); });
+$('#voiceRow').onclick = () => {
+  const top = VOICES.slice(0, 6); if (!top.length) return toast('В этом браузере нет английских голосов');
+  const i = top.findIndex(v => v.name === (curVoice()||{}).name);
+  S.voiceName = top[(i+1) % top.length].name; save(); RENDER.settings();
+  say("Hi! I'm Leo. Let's learn English together!", 'happy', true);
+};
+$('#resetAll').onclick = () => { localStorage.removeItem('es-state'); S = Object.assign({}, DEFAULT); document.body.classList.remove('dark','noleo'); resetChat(); stack = []; go('auth', {push:false, back:true}); toast('Прогресс сброшен — начнём сначала'); };
 
-/* ---------- quiz ---------- */
-let qi = 0, score = 0, picked = false, leveled = false;
-function startQuiz() { qi = 0; score = 0; leveled = false; go('quiz'); renderQuiz(); }
+/* ================= quiz (lesson / level / placement) ================= */
+let quizMode = 'level', QS = [], qi = 0, score = 0, picked = false, leveled = false, gained = 0;
+const PLACE_N = 7;
+function startQuiz(mode) {
+  quizMode = mode; qi = 0; score = 0; leveled = false; gained = 0;
+  if (mode === 'place') { place = { idx:1, used:new Set(), log:[] }; QS = []; }
+  else QS = shuffle(P().quiz).map(q => Object.assign({}, q, {img: q.img || pick1(['books','travel','talk','suitcase','target','coffee','brain']) + '.jpg'}));
+  go('quiz'); renderQuiz();
+}
+function nextPlaceQ() {
+  const lv = LEVELS[place.idx]; const all = PROGRAM[lv].quiz.map((q,i) => [q,`${lv}${i}`]);
+  let pool = all.filter(x => !place.used.has(x[1])); if (!pool.length) pool = all;   // вопросы уровня закончились — повторяем
+  const [q, id] = pick1(pool); place.used.add(id);
+  return Object.assign({}, q, {lv, img:'target.jpg'});
+}
 function renderQuiz() {
-  const q = QUIZ[qi]; picked = false;
-  $('#tbT').textContent = `Вопрос ${qi+1} из ${QUIZ.length}`;
+  const total = quizMode === 'place' ? PLACE_N : QS.length;
+  if (quizMode === 'place') QS[qi] = nextPlaceQ();
+  const q = QS[qi]; picked = false;
+  $('#tbT').textContent = quizMode === 'place' ? `Тест уровня · ${qi+1} из ${total}` : `Вопрос ${qi+1} из ${total}`;
   $('#scr-quiz').innerHTML = `
-    <div class="qtop"><div class="bar"><i style="width:${qi/QUIZ.length*100}%;transition:width .4s"></i></div><span class="muted">${qi+1}/${QUIZ.length}</span></div>
-    <div class="qimg"><img src="img/${q.img}" alt=""></div>
+    <div class="qtop"><div class="bar"><i style="width:${qi/total*100}%;transition:width .4s"></i></div><span class="muted">${qi+1}/${total}</span></div>
+    ${quizMode === 'place' ? `<div class="leotip leo-opt">${leo(52,'e-open','m-smile')}<div class="bubble">Выбери вариант, который кажется верным. Если не знаешь — так и скажи, это нормально 🙂</div></div>` : `<div class="qimg"><img src="img/${q.img}" alt=""></div>`}
     <div class="q">${q.q.replace('___','<u>&nbsp;</u>')}</div>
     ${q.o.map((o,i) => `<div class="opt" data-o="${i}"><span class="k">${'ABCD'[i]}</span>${o}</div>`).join('')}
-    <div id="fb"></div>
-    <div class="btn coral off" id="next">Выбери ответ</div>`;
-  $$('#scr-quiz .opt').forEach(el => el.onclick = () => pick(+el.dataset.o));
-  $('#next').onclick = () => { qi++; if (qi < QUIZ.length) { renderQuiz(); $('#scr-quiz').scrollTop = 0; } else showResult(); };
+    ${quizMode === 'place' ? '<span class="link" id="idk">Не знаю</span>' : '<div id="fb"></div><div class="btn coral off" id="next">Выбери ответ</div>'}`;
+  $$('#scr-quiz .opt').forEach(el => el.onclick = () => answer(+el.dataset.o));
+  if (quizMode === 'place') $('#idk').onclick = () => answer(-1);
+  else $('#next').onclick = () => { qi++; if (qi < QS.length) { renderQuiz(); $('#scr-quiz').scrollTop = 0; } else showResult(); };
 }
-function pick(i) {
+function answer(i) {
   if (picked) return; picked = true;
-  const q = QUIZ[qi], ok = i === q.a;
+  const q = QS[qi], ok = i === q.a;
+  if (quizMode === 'place') {          // адаптивно: верно → сложнее, неверно → проще; ответ не показываем
+    if (i >= 0) $$('#scr-quiz .opt')[i].classList.add('pick');
+    place.log.push({lv:q.lv, ok});
+    place.idx = Math.max(0, Math.min(5, place.idx + (ok ? 1 : -1)));
+    return setTimeout(() => {
+      qi++; if (qi < PLACE_N) { renderQuiz(); return; }
+      const best = LEVELS.slice().reverse().find(l => { const r = place.log.filter(x => x.lv === l); const y = r.filter(x => x.ok).length; return y > 0 && y >= r.length - y; });
+      finishPlacement(best || 'A1');
+    }, 420);
+  }
   $$('#scr-quiz .opt').forEach((el, j) => {
     if (j === q.a) { el.classList.add('sel'); el.insertAdjacentHTML('beforeend','<i class="ic i-check"></i>'); }
     else if (j === i) { el.classList.add('wrong'); el.insertAdjacentHTML('beforeend','<i class="ic i-x bad"></i>'); }
     else el.classList.add('dim');
   });
   const u = $('#scr-quiz .q u'); u.textContent = q.o[q.a]; u.classList.add('filled');
-  if (ok) { score++; S.right++; if (S.level === 'B2') { S.toC1--; if (S.toC1 <= 0) { S.level = 'C1'; S.toC1 = 0; leveled = true; } } }
-  S.total++; S.hist.push(ok ? 1 : 0); S.limit = Math.max(0, S.limit - 1);
+  S.total++; S.hist.push(ok ? 1 : 0); S.hist = S.hist.slice(-50);
+  if (ok) {
+    score++; S.right++; gained += XP_ANSWER; flyXP();
+    if (nextLv()) { S.xp += XP_ANSWER; if (S.xp >= XP_LEVEL) { S.xp -= XP_LEVEL; S.level = nextLv(); S.unit = 0; leveled = S.level; resetChat(); } }
+  }
+  save();
   $('#fb').innerHTML = `<div class="fb ${ok?'':'bad'}" style="align-items:center">
     <span class="leo-opt" style="flex:none">${ok ? leo(46,'e-happy','m-open') : leo(46,'e-think','m-hmm')}</span>
-    <div><b>${ok ? 'Верно!' : 'Не совсем.'}</b> ${q.why}</div></div>`;
+    <div><b>${ok ? 'Верно!' : 'Не совсем.'}</b> ${ok ? `+${XP_ANSWER} XP <span class="boost">⚡×3</span><br>` : ''}${q.why}</div></div>`;
   const n = $('#next'); n.classList.remove('off');
-  n.innerHTML = (qi === QUIZ.length - 1 ? 'Результат' : 'Дальше') + ' <i class="ic i-arrow"></i>';
-  if (ok) say(q.q.replace('___', q.o[q.a]));
+  n.innerHTML = (qi === QS.length - 1 ? 'Результат' : 'Дальше') + ' <i class="ic i-arrow"></i>';
+  const full = q.q.replace('___', q.o[q.a]);
+  say(ok ? `${pick1(PRAISE)} ${full}` : `${pick1(COMFORT)} The answer is: ${full}`, ok ? 'happy' : 'soft');
+}
+function flyXP() {
+  const d = document.createElement('div'); d.className = 'xpfly'; d.textContent = `+${XP_ANSWER} XP`;
+  $('.viewport').appendChild(d); setTimeout(() => d.remove(), 1000);
+}
+function confetti() {
+  const c = document.createElement('div'); c.className = 'conf';
+  const colors = ['#FF6B4A','#FFC857','#0E6E6B','#2BB3A3','#F5B544','#E5484D'];
+  c.innerHTML = Array.from({length:90}, () => `<i style="left:${Math.random()*100}%;background:${pick1(colors)};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s;transform:rotate(${Math.random()*360}deg)"></i>`).join('');
+  $('#phone').appendChild(c); setTimeout(() => c.remove(), 3600);
 }
 function showResult() {
-  const n = QUIZ.length;
-  const [e, m, ex, title] = leveled ? ['e-happy','m-open',['leo-cap','leo-spark'],'Новый уровень: C1! 🎓']
+  const n = QS.length;
+  if (quizMode === 'lesson' && !leveled && lessonIdx === S.unit && score >= 3) { S.unit++; save(); }
+  const [e, m, ex, title] = leveled ? ['e-happy','m-open',['leo-cap','leo-spark'],`Новый уровень: ${leveled}! 🎓`]
     : score >= 4 ? ['e-happy','m-open',['leo-spark'],'Отличная работа!']
     : score >= 2 ? ['e-open','m-smile',[],'Неплохо!'] : ['e-think','m-hmm',[],'Давай ещё раз'];
   go('result', {push:false});
   $('#scr-result').innerHTML = `<div class="res">
-    <div class="bounce" style="display:inline-block">${leo(160, e, m, ex)}</div>
+    <div class="bounce" style="display:inline-block">${leo(leveled?170:150, e, m, ex)}</div>
     <h2>${title}</h2>
-    <div class="big">${score}/${n}</div>
-    <p class="muted" style="margin:6px 0 20px">${leveled ? 'Лео гордится тобой. Теперь задания будут сложнее.' : `верных ответов · точность за всё время ${Math.round(S.right/S.total*100)}%`}</p>
+    ${leveled ? `<p class="muted" style="margin:0 0 14px;line-height:1.5">Открыта программа <b>${leveled} · ${LVNAME[leveled]}</b>: ${PROGRAM[leveled].units.map(u=>u.gram).join(', ')}.</p>` : `<div class="big">${score}/${n}</div>`}
+    <div class="xpcard"><div><span class="muted">Получено</span><br><b>+${gained} XP</b> <span class="boost">⚡×3</span></div><div style="text-align:right"><span class="muted">без буста было бы</span><br><b style="color:var(--muted)">+${gained/BOOST} XP</b></div></div>
+    ${quizMode === 'lesson' && score < 3 ? '<p class="muted" style="margin-bottom:12px">Чтобы открыть следующий урок, нужно 3+ верных ответа.</p>' : ''}
     <div class="btn" id="rHome" style="margin-bottom:10px">На главную</div>
-    <div class="btn ghost" id="rAgain">Пройти ещё раз</div>
-    <div class="btn ghost" data-go="progress" style="margin-top:10px">Посмотреть прогресс</div>
-  </div>`;
-  $('#rHome').onclick = () => { stack = []; go('home', {push:false, back:true}); };
-  $('#rAgain').onclick = startQuiz;
+    <div class="btn ghost" id="rAgain">${leveled ? `Первый урок ${leveled}` : 'Пройти ещё раз'}</div>
+    <div class="btn ghost" data-go="progress" style="margin-top:10px">Посмотреть прогресс</div></div>`;
+  $('#rHome').onclick = () => home();
+  $('#rAgain').onclick = () => leveled ? (stack = [], openLesson(0)) : startQuiz(quizMode === 'lesson' ? 'lesson' : 'level');
+  if (leveled) { confetti(); setTimeout(confetti, 900); say(`Congratulations! You reached level ${leveled}! I am so proud of you!`, 'excited'); }
+  else say(score >= 4 ? 'Amazing work today!' : score >= 2 ? 'Not bad at all! Keep going.' : "Don't worry. Let's practice again!", score >= 2 ? 'happy' : 'soft');
 }
 
-/* ---------- chat ---------- */
+/* ================= chat ================= */
 const REPLIES = [
-  'Nice! 👍 Маленькая правка: говорим <b>“I have been to London”</b>, а не “I was in London” — если важен опыт, а не время.',
-  'Great sentence! Новое слово для тебя: <b>layover</b> — пересадка. Ты когда-нибудь делал long layover?',
-  'Хорошо! Совет: вместо “very big” попробуй <b>“huge”</b> — звучит естественнее. Where would you like to travel next?',
-  'Perfect, без ошибок! 🎉 Would you rather travel by <b>train</b> or by <b>plane</b>? Why?',
+  {h:'Nice! 👍 Маленькая правка: говорим <b>“I have been to London”</b>, если важен опыт, а не время. What did you like most there?', en:'Nice! What did you like most there?'},
+  {h:'Great sentence! Новое слово: <b>breathtaking</b> — захватывающий. Would you go there again?', en:'Great sentence! Would you go there again?'},
+  {h:'Хорошо! Совет: вместо “very big” попробуй <b>“huge”</b> — звучит живее. Tell me more!', en:'Good! Tell me more!'},
+  {h:'Perfect, без ошибок! 🎉 And what about you — what are you planning next?', en:'Perfect! What are you planning next?'},
 ];
 let ri = 0;
 function addMsg(html, who) { const d = document.createElement('div'); d.className = 'm ' + who; d.innerHTML = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e6; return d; }
-addMsg('Hi Samir! 🐆 Let’s talk about <b>travel</b>. What’s the most interesting place you have ever visited?', 'l');
+function resetChat() { $('#msgs').innerHTML = ''; addMsg(P().chat.open, 'l'); }
+resetChat();
+let chatGreeted = false;
+const _chatR = RENDER.chat; RENDER.chat = () => { if (!chatGreeted) { chatGreeted = true; say(P().chat.open, 'happy'); } };
 function send() {
   const v = $('#chatIn').value.trim(); if (!v) return;
   if (S.limit <= 0) return toast('Лимит на сегодня исчерпан');
-  addMsg(v.replace(/</g,'&lt;'), 'me'); $('#chatIn').value = ''; S.limit--;
+  addMsg(v.replace(/</g,'&lt;'), 'me'); $('#chatIn').value = ''; S.limit--; save();
   const t = addMsg('Лео печатает…', 'l typing');
-  setTimeout(() => { t.className = 'm l'; t.innerHTML = REPLIES[ri++ % REPLIES.length]; $('#msgs').scrollTop = 1e6; }, 900);
+  setTimeout(() => { const r = REPLIES[ri++ % REPLIES.length]; t.className = 'm l'; t.innerHTML = r.h; $('#msgs').scrollTop = 1e6; say(r.en, 'happy'); }, 900);
 }
 $('#chatSend').onclick = send;
 $('#chatIn').onkeydown = e => { if (e.key === 'Enter') send(); };
@@ -711,7 +1055,8 @@ $('#chatIn').onkeydown = e => { if (e.key === 'Enter') send(); };
 const tick = () => { const d = new Date(); $('#clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0'); };
 tick(); setInterval(tick, 30000);
 
-go('auth', {push:false});
+/* start: если уже входил и прошёл тест — сразу на главную */
+if (S.onboarded && S.placed) home(false); else go('auth', {push:false});
 </script>
 </body>
 </html>
