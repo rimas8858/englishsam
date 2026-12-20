@@ -261,6 +261,16 @@ body{padding:24px;min-height:100vh;display:flex;flex-direction:column;align-item
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .search input{border:0;outline:0;background:transparent;font:inherit;color:var(--ink);flex:1}
 .a-{background:var(--line)}
+.htip{cursor:pointer} .htip .bubble{box-shadow:0 6px 16px -10px rgba(15,42,46,.35)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.team .mood.on{outline:3px solid var(--brand)}
+.m .who{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;margin-bottom:4px}
+.m.helper{background:#FFF6E8;border:1px solid #F1E2C8}
+body.dark .m.helper{background:#2A2618;border-color:#3A3320}
+.hintbtn{display:flex;align-items:center;justify-content:center;gap:6px;color:#B7791F;font-weight:800;font-size:14px;padding:4px 0 12px;cursor:pointer}
+.opt.gone{opacity:.25;pointer-events:none;text-decoration:line-through}
+.trio{display:flex;align-items:flex-end;justify-content:center}
+.trio svg{margin:0 -10px}
 /* lessons list */
 .unit{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:10px;margin-bottom:10px;border:2px solid transparent}
 .unit img{width:60px;height:60px;border-radius:14px;object-fit:cover}
@@ -351,7 +361,64 @@ body.noleo .leo-opt{display:none!important}
   <g id="leo-spark" fill="#FFC857"><path d="M22 40 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z"/><path d="M178 26 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path d="M176 150 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/></g>
 </defs></svg>
 
-<div class="ptitle"><h1 class="title">EnglishSam <span>прототип</span></h1><p>Туториал · тест уровня · своя программа на каждый уровень · XP ×3 · живой голос Лео</p></div>
+<!-- Helpers: Shelby (cat), Professor Hoot (owl), Frosty (polar bear) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="h-shelby">
+    <path d="M38 200 q10 -48 62 -52 q52 4 62 52z" fill="#2B2F36"/>
+    <path d="M82 150 l18 24 l18 -24 l-5 -4 l-13 15 l-13 -15z" fill="#F4F1EA"/>
+    <path d="M97 170 l3 -3 l3 3 l-3 18z" fill="#7A2430"/>
+    <path d="M30 50 l14 52 l32 -28z" fill="#8C9098"/><path d="M38 64 l9 30 l18 -16z" fill="#E9A9A2"/>
+    <path d="M170 50 l-14 52 l-32 -28z" fill="#8C9098"/><path d="M162 64 l-9 30 l-18 -16z" fill="#E9A9A2"/>
+    <ellipse cx="100" cy="112" rx="62" ry="54" fill="#9A9EA6"/>
+    <g stroke="#6E727A" stroke-width="4" stroke-linecap="round"><path d="M42 108 h14 M44 120 h12 M158 108 h-14 M156 120 h-12"/></g>
+    <ellipse cx="100" cy="136" rx="27" ry="18" fill="#E9EAEC"/>
+    <ellipse cx="76" cy="110" rx="12" ry="9" fill="#8CCB6E"/><ellipse cx="76" cy="111" rx="2.6" ry="7.5" fill="#111"/>
+    <ellipse cx="124" cy="110" rx="12" ry="9" fill="#8CCB6E"/><ellipse cx="124" cy="111" rx="2.6" ry="7.5" fill="#111"/>
+    <path d="M62 110 q14 -12 28 0 v-12 h-28z M110 110 q14 -12 28 0 v-12 h-28z" fill="#9A9EA6"/>
+    <path d="M63 109 q13 -9 26 0 M111 109 q13 -9 26 0" stroke="#3A3D44" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M94 125 h12 l-6 7z" fill="#E58B8B"/>
+    <path d="M100 132 v4 q-6 5 -11 2 M100 136 q8 3 14 -4" stroke="#3A3D44" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <g stroke="#5A5E66" stroke-width="1.6" stroke-linecap="round"><path d="M76 134 l-32 -5 M76 140 l-32 4 M124 134 l32 -5 M124 140 l32 4"/></g>
+    <path d="M46 76 q4 -44 54 -46 q50 2 54 46 q-54 12 -108 0z" fill="#6B5A47"/>
+    <g stroke="#56473A" stroke-width="2"><path d="M100 32 L58 76 M100 32 L78 80 M100 32 L122 80 M100 32 L142 76"/></g>
+    <g fill="#82705B"><circle cx="70" cy="60" r="1.6"/><circle cx="88" cy="50" r="1.6"/><circle cx="112" cy="54" r="1.6"/><circle cx="130" cy="62" r="1.6"/><circle cx="96" cy="68" r="1.6"/><circle cx="120" cy="40" r="1.6"/></g>
+    <circle cx="100" cy="32" r="5" fill="#56473A"/>
+    <path d="M60 76 q40 16 80 0 q-4 14 -40 17 q-36 -3 -40 -17z" fill="#4E4031"/>
+  </g>
+  <g id="h-owl">
+    <path d="M28 150 q-6 -30 14 -46 l8 70z" fill="#6E5236"/><path d="M172 150 q6 -30 -14 -46 l-8 70z" fill="#6E5236"/>
+    <ellipse cx="100" cy="132" rx="64" ry="64" fill="#8B6B4A"/>
+    <path d="M48 70 l-8 -38 l34 24z" fill="#6E5236"/><path d="M152 70 l8 -38 l-34 24z" fill="#6E5236"/>
+    <ellipse cx="100" cy="96" rx="64" ry="52" fill="#8B6B4A"/>
+    <ellipse cx="100" cy="160" rx="40" ry="34" fill="#E8D3B0"/>
+    <path d="M78 142 l5 5 l5 -5 M95 140 l5 5 l5 -5 M112 142 l5 5 l5 -5 M86 156 l5 5 l5 -5 M104 156 l5 5 l5 -5 M95 170 l5 5 l5 -5" stroke="#C9AE84" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="100" r="27" fill="#F3E3C8"/><circle cx="126" cy="100" r="27" fill="#F3E3C8"/>
+    <circle cx="74" cy="100" r="13" fill="#FFC857"/><circle cx="74" cy="100" r="8" fill="#0F2A2E"/><circle cx="77" cy="96" r="3" fill="#fff"/>
+    <circle cx="126" cy="100" r="13" fill="#FFC857"/><circle cx="126" cy="100" r="8" fill="#0F2A2E"/><circle cx="129" cy="96" r="3" fill="#fff"/>
+    <circle cx="74" cy="100" r="20" stroke="#0F2A2E" stroke-width="4" fill="none"/><circle cx="126" cy="100" r="20" stroke="#0F2A2E" stroke-width="4" fill="none"/>
+    <path d="M94 98 q6 -5 12 0" stroke="#0F2A2E" stroke-width="4" fill="none"/>
+    <path d="M93 116 l7 14 l7 -14 q-7 -5 -14 0z" fill="#F29E3D"/>
+    <path d="M64 178 h72 v22 h-72z" fill="#0E6E6B"/><path d="M64 182 h72" stroke="#F7F2EA" stroke-width="3"/><path d="M118 178 v26 l5 -5 l5 5 v-26z" fill="#FF6B4A"/>
+  </g>
+  <g id="h-bear">
+    <path d="M34 200 q8 -50 66 -52 q58 2 66 52z" fill="#EEF3F5" stroke="#DCE5EA" stroke-width="3"/>
+    <circle cx="48" cy="62" r="20" fill="#F7FAFB" stroke="#DCE5EA" stroke-width="3"/><circle cx="48" cy="62" r="10" fill="#E3EAEE"/>
+    <circle cx="152" cy="62" r="20" fill="#F7FAFB" stroke="#DCE5EA" stroke-width="3"/><circle cx="152" cy="62" r="10" fill="#E3EAEE"/>
+    <ellipse cx="100" cy="110" rx="66" ry="58" fill="#F7FAFB" stroke="#DCE5EA" stroke-width="3"/>
+    <path d="M62 64 q38 -54 76 0z" fill="#FF6B4A"/>
+    <path d="M58 60 h84 v12 q-42 7 -84 0z" fill="#E5573A"/>
+    <g stroke="#C9452B" stroke-width="2"><path d="M68 61 v11 M78 61 v12 M88 61 v12 M98 61 v12 M108 61 v12 M118 61 v12 M128 61 v12"/></g>
+    <circle cx="100" cy="30" r="11" fill="#fff" stroke="#E3EAEE" stroke-width="2"/>
+    <ellipse cx="100" cy="134" rx="31" ry="22" fill="#fff" stroke="#E3EAEE" stroke-width="2"/>
+    <circle cx="76" cy="104" r="7" fill="#1C2A33"/><circle cx="78.5" cy="101.5" r="2.4" fill="#fff"/>
+    <circle cx="124" cy="104" r="7" fill="#1C2A33"/><circle cx="126.5" cy="101.5" r="2.4" fill="#fff"/>
+    <ellipse cx="62" cy="124" rx="10" ry="6" fill="#FF8FA3" opacity=".35"/><ellipse cx="138" cy="124" rx="10" ry="6" fill="#FF8FA3" opacity=".35"/>
+    <ellipse cx="100" cy="124" rx="11" ry="8" fill="#1C2A33"/><ellipse cx="96" cy="121" rx="3.5" ry="2" fill="#fff" opacity=".6"/>
+    <path d="M100 132 v6 q-7 7 -13 2 M100 138 q7 7 13 2" stroke="#1C2A33" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</defs></svg>
+
+<div class="ptitle"><h1 class="title">EnglishSam <span>прототип</span></h1><p>Лео и команда: кот Шелби, сова Профессор Хут, белый медведь Фрости · тест уровня · XP ×3</p></div>
 
 <div class="phone" id="phone">
   <div class="status"><span id="clock">9:41</span><span>●●● 100%</span></div>
@@ -449,6 +516,7 @@ body.noleo .leo-opt{display:none!important}
 
     <!-- VOCAB -->
     <div class="scr" id="scr-vocab">
+      <div id="vocabTip"></div>
       <label class="search"><i class="ic i-search"></i><input id="q" placeholder="Поиск по словам" autocomplete="off"></label>
       <div class="chips" id="chips"></div>
       <div class="card" id="words"></div>
@@ -474,9 +542,9 @@ body.noleo .leo-opt{display:none!important}
       <div class="set">
         <div class="si" id="langRow"><span class="ib tg1"><i class="ic i-globe"></i></span>Язык объяснений<span class="v"><span id="langV"></span><i class="ic i-right"></i></span></div>
         <div class="si" data-sw="dark"><span class="ib tg4"><i class="ic i-moon"></i></span>Тёмная тема<span class="sw" id="sw-dark"></span></div>
-        <div class="si" data-sw="hints"><span class="ib" style="background:#FFF1D6" id="hintsIc"></span>Подсказки Лео<span class="sw" id="sw-hints"></span></div>
+        <div class="si" data-sw="hints"><span class="ib" style="background:#FFF1D6" id="hintsIc"></span>Подсказки героев<span class="sw" id="sw-hints"></span></div>
         <div class="si" id="tutRow"><span class="ib tg3"><i class="ic i-book"></i></span>Как пользоваться<span class="v"><i class="ic i-right"></i></span></div>
-        <div class="si" data-go="mascot"><span class="ib tg2"><i class="ic i-spark"></i></span>Познакомиться с Лео<span class="v"><i class="ic i-right"></i></span></div>
+        <div class="si" data-go="mascot"><span class="ib tg2"><i class="ic i-spark"></i></span>Лео и команда<span class="v"><i class="ic i-right"></i></span></div>
         <div class="si" data-toast="Мы не продаём и не передаём твои данные"><span class="ib tg1"><i class="ic i-shield"></i></span>Конфиденциальность<span class="v"><i class="ic i-right"></i></span></div>
       </div>
       <div class="out" id="logout" style="cursor:pointer"><i class="ic i-out"></i>Выйти из аккаунта</div>
@@ -487,9 +555,13 @@ body.noleo .leo-opt{display:none!important}
     <div class="scr" id="scr-mascot">
       <div class="card" style="text-align:center;padding:14px 16px">
         <div id="bigLeo" style="display:inline-block"></div>
-        <div class="h" style="font-size:18px;margin-top:4px">Лео, леопард</div>
-        <p class="muted" style="margin-top:6px;line-height:1.45" id="leoSays">Твой напарник по английскому: хвалит, подсказывает и не даёт бросить серию. Нажми на эмоцию — Лео скажет её вслух.</p>
+        <div class="h" style="font-size:18px;margin-top:4px" id="bigName">Лео, леопард</div>
+        <div class="muted" id="bigRole" style="font-weight:700;color:var(--coral)">Главный напарник</div>
+        <p class="muted" style="margin-top:6px;line-height:1.45" id="leoSays">Нажми на героя — он представится своим голосом.</p>
       </div>
+      <div class="grp">Команда</div>
+      <div class="team" id="team"></div>
+      <div class="grp">Эмоции Лео</div>
       <div class="moods" id="moods"></div>
     </div>
 
@@ -668,6 +740,43 @@ function say(text, mood = 'calm', force = false) {
     speechSynthesis.speak(u);
   });
 }
+/* ================= команда помощников ================= */
+const HELPERS = {
+  shelby:{ name:'Shelby', ru:'Кот Шелби', role:'Произношение и разговор', color:'#6B5A47',
+    voice:{lang:/en[-_]GB/i, names:['Daniel','Arthur','George','Ryan','Thomas','Oliver','Malcolm','Male'], rate:.86, pitch:.74},
+    intro:{en:"Alroit, bab! Oi'm Shelby, from Brum. Stick wi' me an' yow'll be talkin' proper in no toime, loike.", ru:'Алро́йт, баб! Я Шелби из Бирмингема. Держись меня — и заговоришь как надо. (Да, у меня акцент. Ты повторяй не за акцентом 😼)'},
+    hint:{en:"Roight, bab. Two o' them are rubbish. Pick from the other two, yeah?", ru:'Два варианта — точно мимо. Выбирай из оставшихся!'} },
+  owl:{ name:'Professor Hoot', ru:'Сова Профессор Хут', role:'Грамматика', color:'#8B6B4A',
+    voice:{lang:/en[-_]GB/i, names:['Oliver','Daniel','Serena','Kate','Libby','Sonia','Martha'], rate:.82, pitch:1.0},
+    intro:{en:"Good day! I am Professor Hoot. Grammar is simply a map, and I shall show you the way. Hoo!", ru:'Добрый день! Я Профессор Хут. Грамматика — это просто карта, и я покажу дорогу. Ху-ху!'},
+    hint:{en:"Hoo! Think about the rule, and two answers simply fly away.", ru:'Вспомни правило — и два ответа отпадают сами.'} },
+  bear:{ name:'Frosty', ru:'Белый медведь Фрости', role:'Слова и повторение', color:'#7CA8C4',
+    voice:{lang:/en[-_]US/i, names:['Aaron','Alex','Tom','Nathan','Guy','Eric','Evan','Christopher','Male'], rate:.9, pitch:.68},
+    intro:{en:"Hey buddy! I'm Frosty. Words are like snow. If you don't repeat them, they melt away!", ru:'Привет, дружище! Я Фрости. Слова как снег: не повторяешь — тают. Помогу их сохранить ❄️'},
+    hint:{en:"Brrr! I melted two wrong answers for you, buddy!", ru:'Брр! Я растопил два неверных ответа ❄️'} },
+};
+const hero = (who, size) => who === 'leo' ? leo(size) : `<svg class="leo" width="${size}" height="${size}" viewBox="0 0 200 200"><use href="#h-${who}"/></svg>`;
+const helperTip = (who, ru, en) => `<div class="leotip leo-opt htip" data-h="${who}" data-en="${en.replace(/"/g,'&quot;')}">${hero(who,58)}<div class="bubble"><b style="color:${HELPERS[who].color}">${HELPERS[who].ru.split(' ').pop()}:</b> ${ru}</div></div>`;
+function voiceFor(h) {
+  if (!('speechSynthesis' in window)) return null;
+  const all = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !NOVELTY.some(x => v.name.startsWith(x)));
+  const sc = v => (h.lang.test(v.lang) ? 5 : 0) + (h.names.some(n => v.name.includes(n)) ? 4 : 0) + (/natural|neural|online|premium|enhanced/i.test(v.name) ? 3 : 0);
+  return all.sort((a,b) => sc(b) - sc(a))[0] || null;
+}
+function sayAs(who, text, force = false, queue = false) {
+  if (who === 'leo') return say(text, 'happy', force);
+  if (!('speechSynthesis' in window) || (!force && !S.voiceOn)) return;
+  if (!queue) speechSynthesis.cancel();
+  const h = HELPERS[who].voice, v = voiceFor(h);
+  (text.match(/[^.!?…]+[.!?…]*/g) || [text]).forEach(p => {
+    const u = new SpeechSynthesisUtterance(p.trim());
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = who === 'bear' ? 'en-US' : 'en-GB';
+    u.rate = h.rate + (Math.random()*0.05 - 0.025); u.pitch = h.pitch + (Math.random()*0.06 - 0.03) + (/[!?]$/.test(p.trim()) ? 0.05 : 0);
+    u.volume = 0.9; speechSynthesis.speak(u);
+  });
+}
+document.addEventListener('click', e => { const t = e.target.closest('.htip'); if (t) sayAs(t.dataset.h, t.dataset.en, true); });
+
 const PRAISE = ['Nice one!','Great job!','You got it!','Awesome!','Perfect!','Well done!'];
 const COMFORT = ['Almost!','Good try.','Not quite, but close.','Hmm, let’s look again.'];
 
@@ -678,7 +787,7 @@ const SCR = {
   lesson:{t:'Урок', l:'back'}, quiz:{t:'', l:'quitx'}, result:{t:'Итог', l:'close'},
   chat:{t:'Разговор с Лео', l:'back'}, progress:{t:'Прогресс', l:'close', tab:'progress'},
   vocab:{t:'Мои слова', l:'close', tab:'vocab'}, settings:{t:'Настройки', l:'close', tab:'settings'},
-  mascot:{t:'Знакомься: Лео 🐆', l:'back'},
+  mascot:{t:'Лео и команда', l:'back'},
 };
 let cur = null, stack = [];
 function go(id, {push=true, back=false} = {}) {
@@ -735,6 +844,7 @@ $('#logout').onclick = () => { stack = []; $('#pass').value = ''; go('auth', {pu
 /* ================= tutorial ================= */
 const TUT = [
   {art:()=>leo(190,'e-happy','m-open',['leo-spark']), h:'Привет, я <span>Лео</span>!', p:'Я помогу тебе заговорить по-английски. Давай за минуту покажу, как тут всё устроено.', say:"Hi! I'm Leo. Let me show you around!"},
+  {art:()=>`<div style="text-align:center"><div class="trio">${hero('shelby',110)}${hero('owl',124)}${hero('bear',110)}</div></div>`, h:'Знакомься: моя <span>команда</span>', p:'<b>Кот Шелби</b> — произношение (с бирмингемским акцентом!), <b>сова Профессор Хут</b> — грамматика, <b>белый медведь Фрости</b> — слова. Они подсказывают на всём пути.', sayAs:['shelby',"Alroit, bab! We're the team, loike."]},
   {art:()=>`<div style="position:relative"><div class="bubbleic"><i class="ic i-book"></i></div><div class="mini">${leo(70)}</div></div>`, h:'Программа <span>под тебя</span>', p:'Для каждого уровня — своя программа: правило, новые слова и упражнение. Один урок — 5–7 минут.'},
   {art:()=>`<div style="position:relative"><div class="bubbleic"><i class="ic i-msg"></i></div><div class="mini">${leo(70,'e-happy','m-open')}</div></div>`, h:'Болтай со <span>мной</span>', p:'Пиши мне по-английски — я исправлю ошибки, подскажу слова и отвечу голосом. 40 сообщений в день.'},
   {art:()=>`<div style="position:relative"><div class="bubbleic"><i class="ic i-lib"></i></div><div class="mini">${leo(70,'e-think','m-hmm')}</div></div>`, h:'Слова не <span>забудутся</span>', p:'Новые слова из уроков попадают в словарь. Повторяй их, и они переедут в «знаю».'},
@@ -755,6 +865,7 @@ function renderTut() {
   $('#tutNext').innerHTML = last ? (tutFirst && !S.placed ? 'Определить мой уровень <i class="ic i-arrow"></i>' : 'Понятно!') : 'Дальше <i class="ic i-arrow"></i>';
   $('#tutSkip').style.visibility = last ? 'hidden' : 'visible';
   if (t.say) say(t.say, 'happy');
+  if (t.sayAs) sayAs(t.sayAs[0], t.sayAs[1]);
 }
 $('#tutNext').onclick = () => { if (ti < TUT.length-1) { ti++; renderTut(); } else closeTut(); };
 $('#tutSkip').onclick = () => { ti = TUT.length-1; renderTut(); };
@@ -810,8 +921,10 @@ const RENDER = {
     const units = P().units;
     $('#scr-lessons').innerHTML = `
       <div class="lvhead"><div class="lvb">${S.level}</div><div><b class="h">${LVNAME[S.level]}</b><div class="muted">${Math.min(S.unit,3)} из 3 уроков · ${LVDESC[S.level].split('—')[0]}</div></div></div>
+      ${helperTip('owl','Каждый урок начинается с правила. Я объясню его коротко и с примером.','Every lesson starts with a rule. I shall explain it briefly. Hoo!')}
       ${units.map((u,i) => { const st = i < S.unit ? 'done' : i === S.unit ? 'now' : 'lock';
-        return `<div class="unit ${st}" data-u="${i}"><img src="img/${u.img}.jpg" alt=""><div class="tx"><b>${i+1}. ${u.title}</b><span>${u.gram} · ${u.topic} · 3 слова</span></div><span class="st"><i class="ic ${st==='done'?'i-check':st==='now'?'i-arrow':'i-lock'}"></i></span></div>`; }).join('')}
+        return (i === 2 ? helperTip('bear','Новые слова сразу попадают в словарь. Повторяй их, пока не станут «знаю».',"New words go straight to your dictionary. Keep them fresh, buddy!") : '') + `<div class="unit ${st}" data-u="${i}"><img src="img/${u.img}.jpg" alt=""><div class="tx"><b>${i+1}. ${u.title}</b><span>${u.gram} · ${u.topic} · 3 слова</span></div><span class="st"><i class="ic ${st==='done'?'i-check':st==='now'?'i-arrow':'i-lock'}"></i></span></div>`; }).join('')}
+      ${helperTip('shelby','Прошёл уроки — приходи болтать в «Разговор». Поставлю тебе произношение, баб.',"Finished yer lessons? Come an' chat wi' me, bab. Oi'll sort yer accent out, loike.")}
       <div class="grp" style="margin-top:16px">Другие уровни</div>
       <div class="chips" style="flex-wrap:wrap">${LEVELS.map(l => `<span class="chip ${l===S.level?'on':''}" data-lv="${l}">${l}</span>`).join('')}</div>
       <p class="muted" id="lvPeek" style="line-height:1.5">Нажми на уровень, чтобы посмотреть его программу.</p>`;
@@ -842,7 +955,7 @@ const RENDER = {
     $('#stAcc').textContent = S.total ? Math.round(S.right / S.total * 100) + '%' : '—';
     $('#stWords').textContent = S.words.length;
   },
-  vocab() { renderWords(); },
+  vocab() { $('#vocabTip').innerHTML = helperTip('bear','Слова как снег: без повторения тают. Нажми на метку, чтобы сменить статус.',"Words are like snow, buddy. If you don't repeat them, they melt!"); renderWords(); },
   settings() {
     $('#profSub').textContent = `@samir · ${S.level} · с декабря 2026`;
     $('#goalV').textContent = `${S.goal} ответов`;
@@ -860,9 +973,18 @@ const RENDER = {
       ['Новый уровень!','повышение уровня','e-happy','m-open',['leo-cap','leo-spark'], 'Wow! You reached a new level! I am so proud of you!', 'excited'],
     ];
     $('#bigLeo').innerHTML = leo(130);
+    const T = [['leo','Лео, леопард','Главный напарник',"Hi! I'm Leo, your English buddy. Let's do this together!",'Привет! Я Лео — твой напарник. Вместе дойдём до цели!'],
+      ...Object.entries(HELPERS).map(([k,h]) => [k, h.ru, h.role, h.intro.en, h.intro.ru])];
+    $('#team').innerHTML = T.map((t,i) => `<div class="mood" data-t="${i}"><div style="display:flex;justify-content:center">${hero(t[0],84)}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join('');
+    $$('#team .mood').forEach(el => el.onclick = () => {
+      const t = T[el.dataset.t]; $$('#team .mood').forEach(x => x.classList.toggle('on', x === el));
+      $('#bigLeo').innerHTML = hero(t[0], 130); $('#bigName').textContent = t[1]; $('#bigRole').textContent = t[2];
+      $('#bigLeo').classList.remove('bounce'); void $('#bigLeo').offsetWidth; $('#bigLeo').classList.add('bounce');
+      $('#leoSays').innerHTML = `«${t[3]}»<br><span style="font-size:12px">${t[4]}</span>`; sayAs(t[0], t[3], true);
+    });
     $('#moods').innerHTML = M.map((m,i) => `<div class="mood" data-i="${i}"><div style="display:flex;justify-content:center">${leo(84,m[2],m[3],m[4])}</div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
     $$('#moods .mood').forEach(el => el.onclick = () => {
-      const m = M[el.dataset.i]; $('#bigLeo').innerHTML = leo(130, m[2], m[3], m[4]);
+      const m = M[el.dataset.i]; $('#bigLeo').innerHTML = leo(130, m[2], m[3], m[4]); $('#bigName').textContent = 'Лео, леопард'; $('#bigRole').textContent = m[0];
       $('#bigLeo').classList.remove('bounce'); void $('#bigLeo').offsetWidth; $('#bigLeo').classList.add('bounce');
       $('#leoSays').textContent = '«' + m[5] + '»'; say(m[5], m[6], true);
     });
@@ -883,9 +1005,11 @@ function openLesson(i) {
     <div class="cover"><img src="img/${u.img}.jpg" alt="">
       <span class="pill"><i class="ic i-plane"></i>${u.topic}</span>
       <div class="t"><b>${u.title}</b><span>${u.gram} · 3 новых слова · ~5 мин</span></div></div>
+    ${helperTip('owl','Сначала правило, потом пример. Нажми на меня — прочитаю пример вслух.',`Hoo! Listen carefully. ${u.ex[0]}`)}
     <div class="card"><div class="h">Правило</div>
       <p style="font-size:14px;line-height:1.5;margin-top:6px;font-weight:500">${u.rule}</p>
       <div class="ex" data-say="${u.ex[0]}" style="cursor:pointer">${u.ex[0]} 🔊<br><em>${u.ex[1]}</em></div></div>
+    ${helperTip('bear','Нажми 🔊 и повтори каждое слово вслух 3 раза — так оно не растает.',`Listen and repeat, buddy! ${u.words.map(w=>w[0]).join('. ')}.`)}
     <div class="card"><div class="h" style="margin-bottom:4px">Новые слова</div>
       ${u.words.map(([w,t]) => `<div class="w"><div><b>${w}</b><div class="t">${t}</div></div><span class="snd" data-say="${w}"><i class="ic i-vol"></i></span></div>`).join('')}</div>
     <div class="btn" id="lessonGo">Начать упражнение <i class="ic i-arrow"></i></div>`;
@@ -958,14 +1082,24 @@ function renderQuiz() {
     ${quizMode === 'place' ? `<div class="leotip leo-opt">${leo(52,'e-open','m-smile')}<div class="bubble">Выбери вариант, который кажется верным. Если не знаешь — так и скажи, это нормально 🙂</div></div>` : `<div class="qimg"><img src="img/${q.img}" alt=""></div>`}
     <div class="q">${q.q.replace('___','<u>&nbsp;</u>')}</div>
     ${q.o.map((o,i) => `<div class="opt" data-o="${i}"><span class="k">${'ABCD'[i]}</span>${o}</div>`).join('')}
-    ${quizMode === 'place' ? '<span class="link" id="idk">Не знаю</span>' : '<div id="fb"></div><div class="btn coral off" id="next">Выбери ответ</div>'}`;
+    ${quizMode === 'place' ? '<span class="link" id="idk">Не знаю</span>' : '<div class="hintbtn leo-opt" id="hintBtn">💡 Подсказка от команды</div><div id="fb"></div><div class="btn coral off" id="next">Выбери ответ</div>'}`;
+  if (quizMode !== 'place') $('#hintBtn').onclick = useHint;
   $$('#scr-quiz .opt').forEach(el => el.onclick = () => answer(+el.dataset.o));
   if (quizMode === 'place') $('#idk').onclick = () => answer(-1);
   else $('#next').onclick = () => { qi++; if (qi < QS.length) { renderQuiz(); $('#scr-quiz').scrollTop = 0; } else showResult(); };
 }
+function useHint() {
+  if (picked) return;
+  const q = QS[qi], who = ['shelby','owl','bear'][qi % 3], h = HELPERS[who];
+  const wrong = shuffle(q.o.map((_,j) => j).filter(j => j !== q.a)).slice(0, 2);
+  wrong.forEach(j => $$('#scr-quiz .opt')[j].classList.add('gone'));
+  $('#hintBtn').outerHTML = helperTip(who, h.hint.ru, h.hint.en);
+  sayAs(who, h.hint.en);
+}
 function answer(i) {
   if (picked) return; picked = true;
   const q = QS[qi], ok = i === q.a;
+  const hb = $('#hintBtn'); if (hb) hb.remove();
   if (quizMode === 'place') {          // адаптивно: верно → сложнее, неверно → проще; ответ не показываем
     if (i >= 0) $$('#scr-quiz .opt')[i].classList.add('pick');
     place.log.push({lv:q.lv, ok});
@@ -1041,12 +1175,25 @@ function resetChat() { $('#msgs').innerHTML = ''; addMsg(P().chat.open, 'l'); }
 resetChat();
 let chatGreeted = false;
 const _chatR = RENDER.chat; RENDER.chat = () => { if (!chatGreeted) { chatGreeted = true; say(P().chat.open, 'happy'); } };
+const SHELBY_TIPS = [
+  {ru:'Произношение: <b>water</b> — «уо́:тэ». Не повторяй за моим бирмингемским «wairter» 😼', en:"Alroit, bab! Say water loike this: waw-tuh. Not wairter, that's just me Brummie, innit."},
+  {ru:'Звук <b>th</b>: кончик языка между зубами — think, three, thanks.', en:"Bostin' that! Th, bab: tongue between yer teeth. Think. Three. Thanks."},
+  {ru:'«Tara-a-bit» — по-бирмингемски «пока». А ты говори просто: <b>see you later</b>.', en:"Tara-a-bit, bab! That's Brummie for see yow later. Yow just say see you later, moind."},
+];
+let si = 0;
+function shelbyMsg() {
+  const t = SHELBY_TIPS[si++ % SHELBY_TIPS.length];
+  const d = addMsg(`<div class="who">${hero('shelby',24)}<span style="color:${HELPERS.shelby.color}">Шелби · произношение</span></div>${t.ru}`, 'l helper leo-opt');
+  d.style.cursor = 'pointer'; d.onclick = () => sayAs('shelby', t.en, true);
+  sayAs('shelby', t.en, false, true);
+}
 function send() {
   const v = $('#chatIn').value.trim(); if (!v) return;
   if (S.limit <= 0) return toast('Лимит на сегодня исчерпан');
   addMsg(v.replace(/</g,'&lt;'), 'me'); $('#chatIn').value = ''; S.limit--; save();
   const t = addMsg('Лео печатает…', 'l typing');
-  setTimeout(() => { const r = REPLIES[ri++ % REPLIES.length]; t.className = 'm l'; t.innerHTML = r.h; $('#msgs').scrollTop = 1e6; say(r.en, 'happy'); }, 900);
+  setTimeout(() => { const r = REPLIES[ri++ % REPLIES.length]; t.className = 'm l'; t.innerHTML = r.h; $('#msgs').scrollTop = 1e6; say(r.en, 'happy');
+    if (ri % 2 === 0 && S.hints) setTimeout(shelbyMsg, 2600); }, 900);
 }
 $('#chatSend').onclick = send;
 $('#chatIn').onkeydown = e => { if (e.key === 'Enter') send(); };
