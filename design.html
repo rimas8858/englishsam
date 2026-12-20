@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnglishSam v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Palette: deep teal · coral · sand · sun */
+  :root{
+    --page:#E9E2D6; --bg:#F7F2EA; --card:#FFFFFF; --ink:#0F2A2E; --muted:#7D8B8C; --line:#ECE5DA;
+    --brand:#0E6E6B; --brand-d:#0A4F4D; --coral:#FF6B4A; --sun:#FFC857; --soft:#E1EFEC;
+    --ok:#1F9D6B; --okbg:#E3F4EC; --bad:#E5484D; --badbg:#FDECEC;
+    --head:"Unbounded",sans-serif; --body:"Manrope",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);background:var(--page);color:var(--ink);padding:40px}
+  h1.title{font-family:var(--head);font-size:30px;font-weight:700;letter-spacing:-.5px}
+  h1.title span{color:var(--coral)}
+  p.sub{color:var(--muted);margin:6px 0 28px;font-weight:500}
+  .row{display:flex;gap:36px;flex-wrap:wrap}
+  .wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .label{font-family:var(--head);font-weight:500;font-size:13px;color:var(--brand-d)}
+  .phone{width:375px;height:780px;background:var(--bg);border-radius:44px;overflow:hidden;position:relative;
+    box-shadow:0 30px 60px -20px rgba(15,42,46,.4),0 0 0 10px var(--ink);display:flex;flex-direction:column}
+  .status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:700}
+  .tgbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:15px;color:var(--brand);font-weight:600}
+  .tgbar b{font-family:var(--head);color:var(--ink);font-weight:600;font-size:15px}
+  .tgbar span{display:flex;align-items:center;gap:4px}
+  .content{flex:1;overflow:hidden;padding:4px 18px 0}
+
+  /* icons: Lucide SVG used as a mask so they take the text colour */
+  .ic{display:inline-block;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:none}
+  .i-house{--i:url(icons/house.svg)} .i-book{--i:url(icons/book-open.svg)} .i-chart{--i:url(icons/chart-no-axes-column.svg)}
+  .i-lib{--i:url(icons/library.svg)} .i-msg{--i:url(icons/message-circle.svg)} .i-brain{--i:url(icons/brain.svg)}
+  .i-target{--i:url(icons/target.svg)} .i-vol{--i:url(icons/volume-2.svg)} .i-search{--i:url(icons/search.svg)}
+  .i-x{--i:url(icons/x.svg)} .i-back{--i:url(icons/chevron-left.svg)} .i-flame{--i:url(icons/flame.svg)}
+  .i-check{--i:url(icons/check.svg)} .i-more{--i:url(icons/ellipsis.svg)} .i-plane{--i:url(icons/plane.svg)}
+  .i-arrow{--i:url(icons/arrow-right.svg)} .i-spark{--i:url(icons/sparkles.svg)} .i-trophy{--i:url(icons/trophy.svg)}
+
+  .tabbar{height:80px;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:10px}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#A7B1B1}
+  .tab .ic{width:22px;height:22px}
+  .tab.on{color:var(--brand)}
+  .tab.on .ic{background:var(--brand)}
+
+  .card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:14px}
+  .h{font-family:var(--head);font-weight:600;font-size:15px}
+  .muted{color:var(--muted);font-size:13px;font-weight:500}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
+  .pill .ic{width:14px;height:14px}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#2BB3A3);border-radius:99px}
+
+  /* home */
+  .hero{position:relative;border-radius:26px;overflow:hidden;height:190px;margin-bottom:14px;color:#fff}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(14,110,107,.55),rgba(10,40,44,.92))}
+  .hero .in{position:relative;padding:18px;height:100%;display:flex;flex-direction:column}
+  .hero .pill{background:var(--sun);color:var(--ink);align-self:flex-start}
+  .hero h2{font-family:var(--head);font-size:24px;font-weight:700;margin-top:auto}
+  .hero p{opacity:.85;font-size:13px;margin:4px 0 10px;font-weight:500}
+  .hero .bar{background:rgba(255,255,255,.25)} .hero .bar i{background:var(--sun)}
+  .avatar{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:600;border:2px solid #fff}
+  .limit{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:14px}
+  .limit .ring{width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--coral) 0 70%,var(--line) 70%);display:flex;align-items:center;justify-content:center;flex:none}
+  .limit .ring:after{content:"28";width:31px;height:31px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+  .limit b{font-size:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .tile{background:var(--card);border-radius:20px;overflow:hidden}
+  .tile img{width:100%;height:74px;object-fit:cover;display:block}
+  .tile div{padding:10px 12px 12px}
+  .tile b{display:block;font-size:14px;font-weight:800}
+  .tile span{font-size:12px;color:var(--muted);font-weight:500}
+  .week{display:flex;justify-content:space-between;margin-top:12px}
+  .d{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:600}
+  .d i{width:32px;height:32px;border-radius:12px;background:var(--line);display:flex;align-items:center;justify-content:center;font-style:normal}
+  .d i .ic{width:16px;height:16px}
+  .d.ok i{background:var(--okbg);color:var(--ok)} .d.now i{background:var(--coral);color:#fff;font-weight:800}
+
+  /* lesson */
+  .cover{position:relative;height:150px;border-radius:24px;overflow:hidden;margin-bottom:14px}
+  .cover img{width:100%;height:100%;object-fit:cover}
+  .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,40,44,.85))}
+  .cover .t{position:absolute;left:16px;bottom:14px;right:16px;color:#fff;z-index:1}
+  .cover .t b{font-family:var(--head);font-size:20px;display:block}
+  .cover .t span{font-size:12px;opacity:.85;font-weight:600}
+  .cover .pill{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--brand);z-index:1}
+  .ex{background:var(--soft);border-radius:14px;padding:11px 12px;font-size:14px;line-height:1.5;margin-top:10px;border-left:4px solid var(--brand)}
+  .ex em{color:var(--muted);font-style:normal;font-size:13px}
+  .w{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+  .w:last-child{border:none}
+  .w b{font-size:15px;font-weight:800} .w .t{font-size:13px;color:var(--muted);font-weight:500}
+  .w .snd{width:34px;height:34px;border-radius:12px;background:var(--soft);color:var(--brand);display:flex;align-items:center;justify-content:center}
+  .w .snd .ic{width:16px;height:16px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:18px;background:var(--brand);color:#fff;font-weight:800;font-size:16px}
+  .btn.coral{background:var(--coral)}
+
+  /* quiz */
+  .qtop{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .qtop .bar{flex:1}
+  .qimg{height:120px;border-radius:20px;overflow:hidden;margin-bottom:14px}
+  .qimg img{width:100%;height:100%;object-fit:cover}
+  .q{font-family:var(--head);font-size:19px;font-weight:600;line-height:1.4;margin:4px 0 16px}
+  .q u{text-decoration:none;border-bottom:3px solid var(--coral);padding:0 16px}
+  .opt{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:9px;font-weight:700}
+  .opt .k{width:28px;height:28px;border-radius:9px;background:var(--soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+  .opt.sel{border-color:var(--ok);background:var(--okbg)} .opt.sel .k{background:var(--ok);color:#fff}
+  .opt .ic{margin-left:auto;color:var(--ok)}
+  .fb{display:flex;gap:10px;background:var(--okbg);border-radius:16px;padding:12px;margin:6px 0 12px;font-size:13px;line-height:1.45;font-weight:500}
+  .fb .ic{color:var(--ok);width:22px;height:22px}
+  .fb b{color:var(--ok);font-weight:800}
+
+  /* progress */
+  .lvls{display:flex;justify-content:space-between;align-items:flex-end;height:120px;margin:14px 0 4px}
+  .lv{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--muted)}
+  .lv i{width:34px;border-radius:10px;background:var(--line);display:block}
+  .lv.done i{background:#A9D6CF} .lv.cur i{background:linear-gradient(180deg,var(--coral),#FF9A6B)} .lv.cur{color:var(--coral)}
+  .ans{display:flex;gap:6px;margin-top:10px}
+  .ans span{flex:1;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff}
+  .ans span .ic{width:16px;height:16px}
+  .a1{background:var(--ok)} .a0{background:var(--bad)}
+  .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .stat3 .s{background:var(--card);border-radius:18px;padding:12px 6px;text-align:center}
+  .stat3 b{font-family:var(--head);font-size:20px;display:block}
+  .stat3 span{font-size:12px;color:var(--muted);font-weight:600}
+  .badge{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--sun),#FFB13B);border-radius:20px;padding:14px;margin-bottom:14px}
+  .badge .ib{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+  .badge .ib .ic{width:24px;height:24px}
+  .badge b{font-weight:800;font-size:14px} .badge span{font-size:12px;font-weight:600;opacity:.75}
+
+  /* vocab */
+  .search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;height:46px;padding:0 14px;color:var(--muted);font-size:14px;font-weight:500;margin-bottom:12px}
+  .chips{display:flex;gap:8px;margin-bottom:14px}
+  .chip{padding:8px 14px;border-radius:99px;background:var(--card);font-size:13px;font-weight:700;color:var(--muted)}
+  .chip.on{background:var(--ink);color:#fff}
+  .vw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .vw:last-child{border:none}
+  .vw img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+  .vw .tx{flex:1} .vw b{font-size:15px;font-weight:800;display:block} .vw .t{font-size:13px;color:var(--muted);font-weight:500}
+  .tag{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px}
+  .tag.new{background:var(--soft);color:var(--brand)} .tag.learn{background:#FFF1D6;color:#B7791F} .tag.done{background:var(--okbg);color:var(--ok)}
+
+  .i-set{--i:url(icons/settings.svg)} .i-bell{--i:url(icons/bell.svg)} .i-moon{--i:url(icons/moon.svg)} .i-globe{--i:url(icons/globe.svg)}
+  .i-user{--i:url(icons/user.svg)} .i-out{--i:url(icons/log-out.svg)} .i-mail{--i:url(icons/mail.svg)} .i-lock{--i:url(icons/lock.svg)}
+  .i-right{--i:url(icons/chevron-right.svg)} .i-mic{--i:url(icons/mic.svg)} .i-send{--i:url(icons/send.svg)} .i-shield{--i:url(icons/shield-check.svg)}
+  .i-phone{--i:url(icons/smartphone.svg)} .i-eye{--i:url(icons/eye.svg)}
+
+  /* hero readability fix */
+  .hero:before{background:linear-gradient(180deg,rgba(14,110,107,.35) 0%,rgba(10,40,44,.92) 75%)}
+  .hero h2,.hero p{text-shadow:0 2px 10px rgba(0,0,0,.35)}
+
+  /* mascot */
+  .leo{display:block}
+  .bubble{position:relative;background:var(--card);border-radius:18px;padding:10px 13px;font-size:13px;font-weight:600;line-height:1.4}
+  .bubble b{color:var(--coral)}
+  .leotip{display:flex;align-items:flex-end;gap:8px;margin-bottom:14px}
+  .leotip .bubble{flex:1;border-bottom-left-radius:4px}
+
+  /* auth */
+  .auth{flex:1;display:flex;flex-direction:column;padding:0 22px 26px;background:
+    radial-gradient(120% 60% at 50% 0%,#D5ECE7 0%,var(--bg) 70%)}
+  .auth .hello{text-align:center;margin:6px 0 18px}
+  .auth h2{font-family:var(--head);font-size:24px;font-weight:700;line-height:1.2}
+  .auth h2 span{color:var(--coral)}
+  .auth p{color:var(--muted);font-size:14px;font-weight:500;margin-top:8px}
+  .field{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;height:52px;padding:0 14px;margin-bottom:10px;font-size:15px;font-weight:600;color:var(--muted)}
+  .field.on{border-color:var(--brand);color:var(--ink)}
+  .field .ic{width:18px;height:18px;color:var(--muted)}
+  .field .ic.r{margin-left:auto}
+  .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:700;margin:14px 0}
+  .or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+  .btn.tg{background:#2AABEE}
+  .btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+  .fine{text-align:center;font-size:11px;color:var(--muted);font-weight:500;margin-top:auto;line-height:1.5}
+  .fine b{color:var(--brand)}
+
+  /* settings */
+  .prof{display:flex;align-items:center;gap:12px}
+  .prof .av{width:56px;height:56px;border-radius:18px;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:22px;font-weight:600}
+  .prof b{font-size:16px;font-weight:800;display:block}
+  .prof .ic{margin-left:auto;color:var(--muted)}
+  .grp{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:2px 4px 8px}
+  .set{background:var(--card);border-radius:20px;padding:2px 14px;margin-bottom:14px}
+  .si{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+  .si:last-child{border:none}
+  .si .ib{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+  .si .ib .ic{width:17px;height:17px}
+  .si .v{margin-left:auto;color:var(--muted);font-weight:600;font-size:13px;display:flex;align-items:center;gap:2px}
+  .si .v .ic{width:16px;height:16px}
+  .tg1{background:var(--soft);color:var(--brand)} .tg2{background:#FFE6DF;color:var(--coral)} .tg3{background:#FFF1D6;color:#B7791F} .tg4{background:#E8E6F7;color:#5B53B5}
+  .sw{margin-left:auto;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;flex:none}
+  .sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .sw.on{background:var(--brand)} .sw.on:after{left:21px}
+  .seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-left:auto}
+  .seg span{padding:5px 10px;border-radius:9px;font-size:12px;font-weight:800;color:var(--muted)}
+  .seg span.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .out{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--bad);font-weight:800;font-size:14px;padding:6px 0 0}
+
+  /* mascot sheet */
+  .moods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .mood{background:var(--card);border-radius:20px;padding:10px 8px 10px;text-align:center}
+  .mood b{display:block;font-size:13px;font-weight:800;margin-top:2px}
+  .mood span{font-size:11px;color:var(--muted);font-weight:600}
+  .sw-row{display:flex;gap:8px;margin-top:10px}
+  .sw-row i{flex:1;height:28px;border-radius:9px}
+</style>
+</head>
+<body>
+<h1 class="title">EnglishSam <span>v2</span></h1>
+<p class="sub">Бирюза, коралл и песок · Unbounded + Manrope · фото Unsplash, иконки Lucide · новое: вход, настройки и маскот Лео 🐆</p>
+<!-- Mascot «Лео» (leopard) — reusable parts -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="leo-base">
+    <path d="M44 160 q56 36 112 0 l6 20 q-62 36 -124 0z" fill="#0E6E6B"/>
+    <path d="M128 176 l10 24 l16 -6 l-8 -24z" fill="#0A4F4D"/>
+    <path d="M48 170 q52 30 104 0" stroke="#FF6B4A" stroke-width="4" fill="none"/>
+    <circle cx="52" cy="54" r="24" fill="#E39A32"/><circle cx="52" cy="56" r="13" fill="#FFE3B8"/>
+    <circle cx="148" cy="54" r="24" fill="#E39A32"/><circle cx="148" cy="56" r="13" fill="#FFE3B8"/>
+    <ellipse cx="100" cy="104" rx="72" ry="64" fill="#F5B544"/>
+    <ellipse cx="100" cy="130" rx="54" ry="36" fill="#FFE9C4"/>
+    <g fill="#D98E2B" stroke="#4A2E17" stroke-width="3.5" stroke-dasharray="9 4">
+      <circle cx="100" cy="60" r="8"/><circle cx="76" cy="70" r="6.5"/><circle cx="124" cy="70" r="6.5"/>
+      <circle cx="42" cy="102" r="7"/><circle cx="158" cy="102" r="7"/><circle cx="50" cy="130" r="5.5"/><circle cx="150" cy="130" r="5.5"/>
+    </g>
+    <g fill="#4A2E17"><circle cx="88" cy="46" r="3.5"/><circle cx="113" cy="45" r="3"/><circle cx="36" cy="80" r="3.5"/><circle cx="164" cy="80" r="3.5"/><circle cx="60" cy="84" r="2.5"/><circle cx="140" cy="84" r="2.5"/></g>
+    <ellipse cx="100" cy="136" rx="30" ry="21" fill="#FFF8EC"/>
+    <ellipse cx="60" cy="128" rx="11" ry="6" fill="#FF6B4A" opacity=".3"/><ellipse cx="140" cy="128" rx="11" ry="6" fill="#FF6B4A" opacity=".3"/>
+    <g fill="#C99A62"><circle cx="84" cy="140" r="2"/><circle cx="78" cy="133" r="2"/><circle cx="116" cy="140" r="2"/><circle cx="122" cy="133" r="2"/></g>
+    <path d="M89 121 h22 q4 0 1 5 l-8 8 q-4 3 -8 0 l-8 -8 q-3 -5 1 -5z" fill="#3B2416"/>
+  </g>
+  <g id="e-open"><ellipse cx="74" cy="104" rx="10" ry="12" fill="#0F2A2E"/><circle cx="77.5" cy="99" r="3.6" fill="#fff"/><ellipse cx="126" cy="104" rx="10" ry="12" fill="#0F2A2E"/><circle cx="129.5" cy="99" r="3.6" fill="#fff"/></g>
+  <g id="e-happy"><path d="M63 107 q11 -13 22 0 M115 107 q11 -13 22 0" stroke="#0F2A2E" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <g id="e-think"><ellipse cx="74" cy="104" rx="10" ry="12" fill="#0F2A2E"/><circle cx="78" cy="98" r="3.6" fill="#fff"/><path d="M115 106 h22" stroke="#0F2A2E" stroke-width="5" stroke-linecap="round"/><path d="M62 84 q12 -9 25 -3" stroke="#4A2E17" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <g id="m-smile"><path d="M100 134 v5 M100 139 q-8 8 -15 2 M100 139 q8 8 15 2" stroke="#3B2416" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g id="m-open"><path d="M100 133 v5" stroke="#3B2416" stroke-width="3" stroke-linecap="round"/><path d="M85 140 q15 5 30 0 q-2 17 -15 17 q-13 0 -15 -17z" fill="#7A2E1E"/><path d="M91 151 q9 -6 18 0 q-3 6 -9 6 q-6 0 -9 -6z" fill="#FF8A73"/></g>
+  <g id="m-hmm"><path d="M100 134 v5" stroke="#3B2416" stroke-width="3" stroke-linecap="round"/><path d="M89 146 q6 -4 12 0 q6 4 11 -1" stroke="#3B2416" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g id="leo-cap"><path d="M56 40 l44 -20 l44 20 l-44 20z" fill="#0F2A2E"/><path d="M76 46 v12 q24 10 48 0 v-12 l-24 12z" fill="#0F2A2E"/><path d="M144 40 v22" stroke="#FFC857" stroke-width="3"/><circle cx="144" cy="64" r="5" fill="#FFC857"/></g>
+  <g id="leo-spark" fill="#FFC857"><path d="M22 40 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z"/><path d="M178 26 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path d="M176 150 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/></g>
+</defs></svg>
+
+<div class="row">
+
+<!-- 1 AUTH -->
+<div class="wrap"><div class="label">1 · Вход</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="tgbar"><span><i class="ic i-x"></i>Закрыть</span><b>EnglishSam</b><span><i class="ic i-more"></i></span></div>
+  <div class="auth">
+    <svg class="leo" width="150" height="150" viewBox="0 0 200 200" style="margin:0 auto"><use href="#leo-base"/><use href="#e-happy"/><use href="#m-open"/><use href="#leo-spark"/></svg>
+    <div class="hello"><h2>Привет! Я <span>Лео</span></h2><p>Помогу дойти до C1.<br>Войди, чтобы сохранить прогресс.</p></div>
+    <div class="btn tg"><i class="ic i-send"></i>Продолжить с Telegram</div>
+    <div class="or">или по почте</div>
+    <div class="field on"><i class="ic i-mail"></i>samir@example.com</div>
+    <div class="field"><i class="ic i-lock"></i>Пароль<i class="ic i-eye r"></i></div>
+    <div class="btn" style="margin-top:4px">Войти <i class="ic i-arrow"></i></div>
+    <div class="fine">Нет аккаунта? <b>Зарегистрироваться</b><br>Продолжая, ты принимаешь условия и политику</div>
+  </div>
+</div></div>
+
+<!-- 2 HOME -->
+<div class="wrap"><div class="label">2 · Главная</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="tgbar"><span><i class="ic i-x"></i>Закрыть</span><b>EnglishSam</b><span><i class="ic i-more"></i></span></div>
+  <div class="content">
+    <div class="hero"><img src="img/travel.jpg" alt="">
+      <svg class="leo" width="96" height="96" viewBox="0 0 200 200" style="position:absolute;right:6px;top:4px;z-index:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))"><use href="#leo-base"/><use href="#e-open"/><use href="#m-smile"/></svg>
+      <div class="in">
+        <span class="pill"><i class="ic i-flame"></i>7 дней подряд</span>
+        <h2>Привет, Самир!</h2>
+        <p>Уровень B2 · до C1 осталось 3 верных ответа</p>
+        <div class="bar"><i style="width:62%"></i></div>
+      </div>
+    </div>
+    <div class="limit"><div class="ring"></div><div><b>Сегодня осталось 28 из 40</b><div class="muted">сообщений · обновится в 00:00</div></div></div>
+    <div class="grid2">
+      <div class="tile"><img src="img/suitcase.jpg" alt=""><div><b>Урок дня</b><span>Present Perfect</span></div></div>
+      <div class="tile"><img src="img/talk.jpg" alt=""><div><b>Разговор</b><span>Тема: путешествия</span></div></div>
+      <div class="tile"><img src="img/brain.jpg" alt=""><div><b>Повторение</b><span>12 слов ждут</span></div></div>
+      <div class="tile"><img src="img/target.jpg" alt=""><div><b>Тест</b><span>Проверь уровень</span></div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="tab on"><i class="ic i-house"></i>Главная</div><div class="tab"><i class="ic i-book"></i>Уроки</div><div class="tab"><i class="ic i-chart"></i>Прогресс</div><div class="tab"><i class="ic i-lib"></i>Словарь</div><div class="tab"><i class="ic i-user"></i>Профиль</div></div>
+</div></div>
+
+<!-- 2 LESSON -->
+<div class="wrap"><div class="label">3 · Урок</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="tgbar"><span><i class="ic i-back"></i>Назад</span><b>Урок дня</b><span><i class="ic i-more"></i></span></div>
+  <div class="content">
+    <div class="cover"><img src="img/suitcase.jpg" alt="">
+      <span class="pill"><i class="ic i-plane"></i>Travel</span>
+      <div class="t"><b>Travel plans</b><span>Present Perfect · 5 новых слов · ~7 мин</span></div>
+    </div>
+    <div class="card">
+      <div class="h">Правило</div>
+      <p style="font-size:14px;line-height:1.5;margin-top:6px;font-weight:500">Present Perfect: когда важен <b>результат</b> к настоящему моменту, а не точное время.</p>
+      <div class="ex">I <b>have visited</b> Paris twice.<br><em>Я был в Париже дважды.</em></div>
+    </div>
+    <div class="card">
+      <div class="h" style="margin-bottom:4px">Новые слова</div>
+      <div class="w"><div><b>itinerary</b><div class="t">маршрут поездки</div></div><span class="snd"><i class="ic i-vol"></i></span></div>
+      <div class="w"><div><b>layover</b><div class="t">пересадка</div></div><span class="snd"><i class="ic i-vol"></i></span></div>
+      <div class="w"><div><b>to book</b><div class="t">бронировать</div></div><span class="snd"><i class="ic i-vol"></i></span></div>
+    </div>
+    <div class="btn">Начать упражнение <i class="ic i-arrow"></i></div>
+  </div>
+</div></div>
+
+<!-- 3 QUIZ -->
+<div class="wrap"><div class="label">4 · Тест</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="tgbar"><span><i class="ic i-x"></i></span><b>Вопрос 4 из 8</b><span class="pill" style="background:var(--soft)">B2</span></div>
+  <div class="content">
+    <div class="qtop"><div class="bar"><i style="width:50%"></i></div><span class="muted">4/8</span></div>
+    <div class="qimg"><img src="img/travel.jpg" alt=""></div>
+    <div class="q">If I <u>&nbsp;</u> about the traffic, I would have taken another route.</div>
+    <div class="opt sel"><span class="k">A</span>had known<i class="ic i-check"></i></div>
+    <div class="opt"><span class="k">B</span>would know</div>
+    <div class="opt"><span class="k">C</span>knew</div>
+    <div class="opt"><span class="k">D</span>have known</div>
+    <div class="fb" style="align-items:center"><svg class="leo" width="46" height="46" viewBox="0 0 200 200" style="flex:none"><use href="#leo-base"/><use href="#e-happy"/><use href="#m-open"/></svg><div><b>Верно!</b> Third conditional: If + had + V3 → would have + V3.</div></div>
+    <div class="btn coral">Дальше <i class="ic i-arrow"></i></div>
+  </div>
+</div></div>
+
+<!-- 4 PROGRESS -->
+<div class="wrap"><div class="label">5 · Прогресс</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="tgbar"><span><i class="ic i-x"></i>Закрыть</span><b>Прогресс</b><span><i class="ic i-more"></i></span></div>
+  <div class="content">
+    <div class="badge"><svg class="leo" width="54" height="54" viewBox="0 0 200 200" style="flex:none"><use href="#leo-base"/><use href="#e-happy"/><use href="#m-smile"/><use href="#leo-cap"/></svg><div><b>Ещё 1 верный ответ, и будет C1!</b><br><span>6 из 8 последних ответов верные</span></div></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="h">Твой уровень</span><span class="pill" style="background:#FFE6DF;color:var(--coral)">B2 · Upper-Int.</span></div>
+      <div class="lvls">
+        <div class="lv done"><i style="height:30px"></i>A1</div><div class="lv done"><i style="height:45px"></i>A2</div>
+        <div class="lv done"><i style="height:60px"></i>B1</div><div class="lv cur"><i style="height:80px"></i>B2</div>
+        <div class="lv"><i style="height:96px"></i>C1</div><div class="lv"><i style="height:110px"></i>C2</div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="h">Последние 8 ответов</span>
+      <div class="ans"><span class="a1"><i class="ic i-check"></i></span><span class="a1"><i class="ic i-check"></i></span><span class="a0"><i class="ic i-x"></i></span><span class="a1"><i class="ic i-check"></i></span><span class="a1"><i class="ic i-check"></i></span><span class="a1"><i class="ic i-check"></i></span><span class="a0"><i class="ic i-x"></i></span><span class="a1"><i class="ic i-check"></i></span></div>
+    </div>
+    <div class="stat3">
+      <div class="s"><b>142</b><span>ответа</span></div>
+      <div class="s"><b>78%</b><span>верных</span></div>
+      <div class="s"><b>86</b><span>слов</span></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="tab"><i class="ic i-house"></i>Главная</div><div class="tab"><i class="ic i-book"></i>Уроки</div><div class="tab on"><i class="ic i-chart"></i>Прогресс</div><div class="tab"><i class="ic i-lib"></i>Словарь</div><div class="tab"><i class="ic i-user"></i>Профиль</div></div>
+</div></div>
+
+<!-- 5 VOCAB -->
+<div class="wrap"><div class="label">6 · Словарь</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="tgbar"><span><i class="ic i-x"></i>Закрыть</span><b>Мои слова</b><span><i class="ic i-more"></i></span></div>
+  <div class="content">
+    <div class="search"><i class="ic i-search"></i>Поиск по словам</div>
+    <div class="chips"><span class="chip on">Все · 86</span><span class="chip">Новые</span><span class="chip">Учу</span><span class="chip">Знаю</span></div>
+    <div class="card">
+      <div class="vw"><img src="img/suitcase.jpg" alt=""><div class="tx"><b>itinerary</b><span class="t">маршрут поездки</span></div><span class="tag new">новое</span></div>
+      <div class="vw"><img src="img/travel.jpg" alt=""><div class="tx"><b>layover</b><span class="t">пересадка</span></div><span class="tag new">новое</span></div>
+      <div class="vw"><img src="img/books.jpg" alt=""><div class="tx"><b>to figure out</b><span class="t">разобраться</span></div><span class="tag learn">учу</span></div>
+      <div class="vw"><img src="img/coffee.jpg" alt=""><div class="tx"><b>to afford</b><span class="t">позволить себе</span></div><span class="tag learn">учу</span></div>
+      <div class="vw"><img src="img/target.jpg" alt=""><div class="tx"><b>eventually</b><span class="t">в конце концов</span></div><span class="tag done">знаю</span></div>
+    </div>
+    <div class="btn"><i class="ic i-brain"></i>Повторить 12 слов</div>
+  </div>
+  <div class="tabbar"><div class="tab"><i class="ic i-house"></i>Главная</div><div class="tab"><i class="ic i-book"></i>Уроки</div><div class="tab"><i class="ic i-chart"></i>Прогресс</div><div class="tab on"><i class="ic i-lib"></i>Словарь</div><div class="tab"><i class="ic i-user"></i>Профиль</div></div>
+</div></div>
+
+<!-- 7 SETTINGS -->
+<div class="wrap"><div class="label">7 · Настройки</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="tgbar"><span><i class="ic i-x"></i>Закрыть</span><b>Настройки</b><span><i class="ic i-more"></i></span></div>
+  <div class="content">
+    <div class="card prof"><div class="av">С</div><div><b>Самир</b><span class="muted">@samir · B2 · с декабря 2026</span></div><i class="ic i-right"></i></div>
+    <div class="grp">Обучение</div>
+    <div class="set">
+      <div class="si"><span class="ib tg2"><i class="ic i-target"></i></span>Цель в день<span class="v">20 ответов<i class="ic i-right"></i></span></div>
+      <div class="si"><span class="ib tg3"><i class="ic i-bell"></i></span>Напоминание в 19:00<span class="sw on"></span></div>
+      <div class="si"><span class="ib tg1"><i class="ic i-vol"></i></span>Произношение<span class="seg"><span class="on">US</span><span>UK</span></span></div>
+    </div>
+    <div class="grp">Приложение</div>
+    <div class="set">
+      <div class="si"><span class="ib tg1"><i class="ic i-globe"></i></span>Язык объяснений<span class="v">Русский<i class="ic i-right"></i></span></div>
+      <div class="si"><span class="ib tg4"><i class="ic i-moon"></i></span>Тёмная тема<span class="sw"></span></div>
+      <div class="si"><span class="ib" style="background:#FFF1D6"><svg width="26" height="26" viewBox="0 0 200 200"><use href="#leo-base"/><use href="#e-open"/><use href="#m-smile"/></svg></span>Подсказки Лео<span class="sw on"></span></div>
+      <div class="si"><span class="ib tg1"><i class="ic i-shield"></i></span>Конфиденциальность<span class="v"><i class="ic i-right"></i></span></div>
+    </div>
+    <div class="out"><i class="ic i-out"></i>Выйти из аккаунта</div>
+  </div>
+  <div class="tabbar"><div class="tab"><i class="ic i-house"></i>Главная</div><div class="tab"><i class="ic i-book"></i>Уроки</div><div class="tab"><i class="ic i-chart"></i>Прогресс</div><div class="tab"><i class="ic i-lib"></i>Словарь</div><div class="tab on"><i class="ic i-user"></i>Профиль</div></div>
+</div></div>
+
+<!-- 8 MASCOT SHEET -->
+<div class="wrap"><div class="label">8 · Маскот Лео</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="tgbar"><span></span><b>Знакомься: Лео 🐆</b><span></span></div>
+  <div class="content">
+    <div class="card" style="text-align:center;padding:14px 16px">
+      <svg class="leo" width="130" height="130" viewBox="0 0 200 200" style="margin:0 auto"><use href="#leo-base"/><use href="#e-open"/><use href="#m-smile"/></svg>
+      <div class="h" style="font-size:18px;margin-top:4px">Лео, леопард</div>
+      <p class="muted" style="margin-top:6px;line-height:1.45">Твой напарник по английскому: хвалит, подсказывает и не даёт бросить серию.</p>
+      <div class="sw-row"><i style="background:#F5B544"></i><i style="background:#FFE9C4"></i><i style="background:#4A2E17"></i><i style="background:#0E6E6B"></i><i style="background:#FF6B4A"></i></div>
+    </div>
+    <div class="moods">
+      <div class="mood"><svg width="84" height="84" viewBox="0 0 200 200" style="margin:0 auto;display:block"><use href="#leo-base"/><use href="#e-happy"/><use href="#m-open"/></svg><b>Привет!</b><span>вход, начало урока</span></div>
+      <div class="mood"><svg width="84" height="84" viewBox="0 0 200 200" style="margin:0 auto;display:block"><use href="#leo-base"/><use href="#e-happy"/><use href="#m-smile"/><use href="#leo-spark"/></svg><b>Верно!</b><span>правильный ответ</span></div>
+      <div class="mood"><svg width="84" height="84" viewBox="0 0 200 200" style="margin:0 auto;display:block"><use href="#leo-base"/><use href="#e-think"/><use href="#m-hmm"/></svg><b>Хм…</b><span>ошибка, подсказка</span></div>
+      <div class="mood"><svg width="84" height="84" viewBox="0 0 200 200" style="margin:0 auto;display:block"><use href="#leo-base"/><use href="#e-happy"/><use href="#m-open"/><use href="#leo-cap"/><use href="#leo-spark"/></svg><b>Новый уровень!</b><span>B2 → C1</span></div>
+    </div>
+  </div>
+</div></div>
+
+</div>
+</body>
+</html>
