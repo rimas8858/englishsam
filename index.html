@@ -208,6 +208,8 @@
   .sw-row i{flex:1;height:28px;border-radius:9px}
 
 /* ---------- prototype ---------- */
+.tgbar{display:grid;grid-template-columns:1fr auto 1fr}
+.tgbar b{text-align:center} #tbR{justify-self:end} #tbL{justify-self:start}
 body{padding:24px;min-height:100vh;display:flex;flex-direction:column;align-items:center}
 .ptitle{text-align:center;margin-bottom:18px}
 .ptitle p{color:var(--muted);font-weight:500;font-size:13px;margin-top:4px}
@@ -914,7 +916,7 @@ function voiceFor(h) {
 }
 /* Шелби: настоящая озвучка с бирмингемским акцентом (Gemini TTS), браузерный голос — только запасной */
 const SHELBY_AUDIO = {"Alright, bab! I'm Shelby, from Birmingham. Stick with me, and you'll be talking proper English in no time.": "audio/shelby-intro.m4a", "Right, bab. Two of them are rubbish. Pick from the other two, yeah?": "audio/shelby-hint.m4a", "Finished your lessons? Come and have a chat with me, bab. I'll sort your pronunciation out.": "audio/shelby-path.m4a", "Alright, bab! We're the team.": "audio/shelby-tut.m4a", "Alright, bab! Say water like this: waw-tuh. Not wairter. That's just me Brummie accent.": "audio/shelby-tip1.m4a", "Bostin', that! Now, the T-H sound, bab: tongue between your teeth. Think. Three. Thanks.": "audio/shelby-tip2.m4a", "Tara-a-bit, bab! That's Brummie for see you later. But you just say: see you later.": "audio/shelby-tip3.m4a"};
-Object.assign(SHELBY_AUDIO, {"Bostin'! That's right, bab.": "audio/shelby-ok1.m4a", "Spot on, bab. Proper job, that.": "audio/shelby-ok2.m4a", "You got it, bab! Nice one.": "audio/shelby-ok3.m4a", "Not quite, bab. Have another look.": "audio/shelby-bad1.m4a", "Ah, close, bab. Don't you worry about it.": "audio/shelby-bad2.m4a", "Well done, bab! New level! I'm proper proud of you.": "audio/shelby-ok2.m4a", "Welcome to the factory, bab. Mind your step.": "audio/shelby-intro.m4a"});
+Object.assign(SHELBY_AUDIO, {"Bostin'! That's right, bab.": "audio/shelby-ok1.m4a", "Spot on, bab. Proper job, that.": "audio/shelby-ok2.m4a", "You got it, bab! Nice one.": "audio/shelby-ok3.m4a", "Not quite, bab. Have another look.": "audio/shelby-bad1.m4a", "Ah, close, bab. Don't you worry about it.": "audio/shelby-bad2.m4a", "Well done, bab! New level! I'm proper proud of you.": "audio/shelby-lvl.m4a", "Welcome to the factory, bab. Mind your step.": "audio/shelby-theme.m4a"});
 const SHELBY_OK = ["Bostin'! That's right, bab.", "Spot on, bab. Proper job, that.", "You got it, bab! Nice one."], SHELBY_BAD = ["Not quite, bab. Have another look.", "Ah, close, bab. Don't you worry about it."], SHELBY_LVL = "Well done, bab! New level! I'm proper proud of you.";
 const shelbyAudio = new Audio(); shelbyAudio.preload = 'auto';
 let audioUnlocked = false;
@@ -952,7 +954,7 @@ const COMFORT = ['Almost!','Good try.','Not quite, but close.','Hmm, let’s loo
 /* ================= navigation ================= */
 const SCR = {
   auth:{t:'EnglishSam', l:'close'}, placeIntro:{t:'Тест уровня', l:'none'}, placeResult:{t:'Твой уровень', l:'none'},
-  home:{t:'EnglishSam', l:'close', tab:'home'}, lessons:{t:'Программа', l:'close', tab:'lessons'},
+  home:{t:'EnglishSam', l:'none', tab:'home'}, lessons:{t:'Программа', l:'close', tab:'lessons'},
   lesson:{t:'Урок', l:'back'}, quiz:{t:'', l:'quitx'}, result:{t:'Итог', l:'close'},
   chat:{t:'Разговор с Лео', l:'back'}, progress:{t:'Прогресс', l:'close', tab:'progress'},
   vocab:{t:'Мои слова', l:'close', tab:'vocab'}, settings:{t:'Настройки', l:'close', tab:'settings'},
